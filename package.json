@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@ai-sdk/openai": "^3.0.72",
+    "@excalidraw/excalidraw": "^0.18.1",
     "@miosa/sdk": "^3.2.5",
     "@notionhq/client": "^5.22.0",
     "@slack/web-api": "^7.16.0",
@@ -29,6 +30,7 @@
     "d3-force": "^3.0.0",
     "imapflow": "^1.4.0",
     "lucide-react": "^0.441.0",
+    "lz-string": "^1.5.0",
     "next": "^14.2.13",
     "node-ical": "^0.26.1",
     "nodemailer": "^9.0.1",

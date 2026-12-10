@@ -1,5 +1,6 @@
 import {
   Briefcase,
+  PenTool,
   Magnet,
   Box,
   UserRound,
@@ -108,6 +109,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   'hard-drive': HardDrive,
   'refresh-cw': RefreshCw,
   'folder-tree': FolderTree,
+  'pen-tool': PenTool,
   'monitor-smartphone': MonitorSmartphone,
   gauge: Gauge,
   'flask-conical': FlaskConical,

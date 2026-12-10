@@ -148,6 +148,7 @@ const SURFACE_ICON: Record<string, string> = {
   '/usage': 'gauge',
   '/brain': 'brain',
   '/database': 'folder-tree',
+  '/boards': 'pen-tool',
   '/knowledge': 'waypoints',
   '/drift': 'git-compare-arrows',
   '/setup': 'wrench',

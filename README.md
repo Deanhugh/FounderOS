@@ -202,6 +202,21 @@ OBSIDIAN_WRITE_DIR=Second Brain
 
 `OBSIDIAN_WRITE_DIR` is relative to the vault. An absolute path, a `..` segment, a dot-folder, or anything on the deny-list (including `OBSIDIAN_EXCLUDE`) turns write-back off. Notes are `.md` files inside that folder only. An existing file is left alone unless the save asks to overwrite it. The Second Brain form on `/brain`, and Save to Second Brain on a Wizard message, stay disabled with the reason while write-back is off. `POST /api/brain/notes` accepts requests from localhost only.
 
+## Boards
+
+**Boards** (Knowledge group in the sidebar, `/boards`) is an [Excalidraw](https://github.com/excalidraw/excalidraw) whiteboard for planning videos, with an AI agent beside the canvas. Boards are `.excalidraw.md` files in your Obsidian vault, in the format the [Obsidian Excalidraw plugin](https://github.com/zsviczian/obsidian-excalidraw-plugin) reads, so the same board opens in Obsidian.
+
+```bash
+OBSIDIAN_VAULT=/path/to/your/vault
+# OBSIDIAN_BOARDS_DIR=boards   # relative to the vault; boards is the default
+```
+
+The folder follows the write-back rules: no absolute path, no `..`, no dot-folder, nothing on the deny-list or in `OBSIDIAN_EXCLUDE`, no symbolic links. Without a usable vault the page says why and stays off. Edits autosave about 1.5 seconds after you stop. If the file changed on disk since you opened it (for example you edited it in Obsidian), autosave stops and asks whether to reload or overwrite. Pasted images go to `<boards>/assets/`. FounderOS writes the drawing uncompressed and reads the plugin's compressed form too. The `/api/boards` routes accept requests from localhost only.
+
+The agent panel uses the same AI provider as the Wizard (`LLM_PROVIDER`), with no extra service or key. It reads a short summary of the board and answers with small operations (add text, sticky, box, column, arrow; move; edit text; delete). The page checks them and applies them as one step, so Ctrl+Z (Cmd+Z) undoes the lot. Quick actions are **Plan a video**, **Tidy layout**, **Summarize board** and **Turn into script outline**. The last two return text you can save to the Second Brain. With `LLM_PROVIDER=stub`, quick actions use built-in templates and make no network call.
+
+The agent follows `<boards>/_board-rules.md` from the vault when it exists, otherwise the built-in rules in [docs/board-rules.template.md](docs/board-rules.template.md). Copy that file into the vault to change them. [docs/BOARDS.md](docs/BOARDS.md) is the full how-to. Boards use Excalidraw (MIT) rather than tldraw because tldraw needs a licence key outside development.
+
 ## 3D Brain
 
 The 3D Brain is a separate app on this machine (default `http://127.0.0.1:4640`). FounderOS talks to it from the server. The page at `localhost:4100` does not call it from the browser.
