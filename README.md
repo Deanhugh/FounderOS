@@ -191,6 +191,33 @@ under `mcp/systeme/`, and file names matching `.env*`, `run.sh`, `token.json`,
 `secrets.*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.token`, `*credentials*.json`,
 `id_rsa*`, and `id_ed25519*`. Symbolic links and files over 1 MB are skipped.
 
+### Writing notes back
+
+Write-back is off until both the vault and a folder inside it are set:
+
+```bash
+OBSIDIAN_VAULT=/path/to/your/vault
+OBSIDIAN_WRITE_DIR=Second Brain
+```
+
+`OBSIDIAN_WRITE_DIR` is relative to the vault. An absolute path, a `..` segment, a dot-folder, or anything on the deny-list (including `OBSIDIAN_EXCLUDE`) turns write-back off. Notes are `.md` files inside that folder only. An existing file is left alone unless the save asks to overwrite it. The Second Brain form on `/brain`, and Save to Second Brain on a Wizard message, stay disabled with the reason while write-back is off. `POST /api/brain/notes` accepts requests from localhost only.
+
+## 3D Brain
+
+The 3D Brain is a separate app on this machine (default `http://127.0.0.1:4640`). FounderOS talks to it from the server. The page at `localhost:4100` does not call it from the browser.
+
+```bash
+# HVOS_BRAIN_URL=http://127.0.0.1:4640
+# HVOS_BRAIN_URL=off
+# HVOS_BRAIN_EVENTS=on
+```
+
+Leave `HVOS_BRAIN_URL` unset and FounderOS uses `http://127.0.0.1:4640`. Set it to `off` to disable the link. Any URL that is not `http` on `127.0.0.1`, `localhost`, or `::1` is not configured. `/brain` shows **Connected** only after `GET /api/jarvis` succeeds. Otherwise it shows **Not connected** and the reason, with no stand-in graph or events.
+
+The panel summarizes the graph (totals, sources, top hubs), lists recent events from the stream's hello catch-up, and Ask Jarvis posts to `POST /api/ask` through FounderOS (about 130 seconds before it gives up). FounderOS does not call `/api/run`.
+
+`HVOS_BRAIN_EVENTS=on` posts a short label when a note is saved or the Wizard is asked, so it can show up in the city. The note body is not included. The post is skipped when the setting is off, and a failure never blocks the save or the Wizard reply.
+
 ## Direct OpenAI
 
 `LLM_PROVIDER=gateway` (the default) sends agent and Wizard chat through the

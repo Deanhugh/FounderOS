@@ -7,6 +7,7 @@ import { ConductorEmblem } from '@/components/ConductorEmblem';
 import type { WizardProject } from '@/lib/wizard/store';
 import { elapsedLabel, relativeTime, shortSessionId } from '@/lib/wizard/helpers';
 import { projectProgress, tokensLabel } from '@/lib/wizard/ui';
+import { SaveToSecondBrain, VaultWriteNotice } from '@/components/vault/SaveToSecondBrain';
 
 export function Conversation({
   project,
@@ -182,6 +183,7 @@ export function Conversation({
                 <div className="wz-bubble-user animate-wizard-row-in">
                   <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-os-text">{m.text}</p>
                   <span className="mt-1 block text-right text-[10.5px] text-os-dim">{relativeTime(m.at, now)}</span>
+                  <SaveToSecondBrain title={`${project.name} question`} content={m.text} />
                 </div>
               </div>
             ) : (
@@ -200,6 +202,7 @@ export function Conversation({
                     </div>
                   )}
                   <span className="mt-1 block text-[10.5px] text-os-dim">{relativeTime(m.at, now)}</span>
+                  <SaveToSecondBrain title={`${project.name} reply`} content={m.text} />
                 </div>
               </div>
             ),
@@ -221,6 +224,7 @@ export function Conversation({
 
       {/* composer */}
       <div className="px-4 pb-4 pt-2">
+        <VaultWriteNotice />
         <div className="wz-composer">
           <textarea
             ref={textarea}

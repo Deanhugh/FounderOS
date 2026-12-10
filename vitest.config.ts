@@ -34,6 +34,11 @@ export default defineConfig({
       OBSIDIAN_VAULT: '',
       OBSIDIAN_INCLUDE_DOTDIRS: '',
       OBSIDIAN_EXCLUDE: '',
+      OBSIDIAN_WRITE_DIR: '',
+      // Never call a real 3D Brain during tests. Unit tests that exercise the
+      // client stub this back to a loopback URL and mock fetch.
+      HVOS_BRAIN_URL: 'off',
+      HVOS_BRAIN_EVENTS: '',
       // The Creative Engine on-disk rename (lib/creative-engine/migrate.ts) must
       // never move the operator's data/ad-engine or public/content-media/ad-engine
       // during a test run: old dirs are read in place. Migration tests opt in
