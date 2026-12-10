@@ -28,8 +28,25 @@ export function resolveDbPath(env: Record<string, string | undefined> = process.
   return current;
 }
 
+/**
+ * `next build` sets this while it generates pages. Opening the on-disk
+ * database there races: static workers call getDb(), ensureDemoStore()
+ * deletes demo-data/, and SQLite reports "disk I/O error".
+ */
+export function productionBuildPhase(env: Record<string, string | undefined> = process.env): boolean {
+  return env.NEXT_PHASE === 'phase-production-build';
+}
+
 export function getDb(): GladosDb {
   if (instance) return instance;
+  // Page generation must not touch the on-disk database. The in-memory
+  // structural seed is only a stand-in if a render still reaches here;
+  // request time (next start / next dev) opens the real file.
+  if (productionBuildPhase()) {
+    instance = openDb(':memory:');
+    if (instance.departments.all().length === 0) seedDatabase(instance);
+    return instance;
+  }
   // Demo mode opens on the demo company: built on first use, rebuilt weekly.
   if (!process.env.GLADOS_DB && !process.env.FOUNDER_OS_DB) ensureDemoStore();
   const dbPath = resolveDbPath();

@@ -1,4 +1,7 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { openDb } from '@/lib/db';
 import { seedDatabase } from '@/lib/seed';
 import { assertSeedTarget, dataDir, dataPath, filmingMode } from '@/lib/paths';
@@ -96,7 +99,81 @@ export function buildDemoStore(now = Date.now()): { pages: number } {
   return { pages };
 }
 
+function demoLockPath(): string {
+  const id = createHash('sha256').update(path.resolve(dataDir())).digest('hex').slice(0, 16);
+  return path.join(os.tmpdir(), `founderos-demo-${id}.lock`);
+}
+
+function processAlive(pid: number): boolean {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err) {
+    return (err as NodeJS.ErrnoException).code === 'EPERM';
+  }
+}
+
+function sleepMs(ms: number): void {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+/**
+ * One builder at a time. buildDemoStore() deletes the data directory; two
+ * `next build` workers doing that together make SQLite raise "disk I/O error".
+ * The lock lives in the temp dir, outside the directory that gets deleted.
+ * A lock whose owner pid is gone is removed; a live owner is waited on.
+ */
+function withDemoLock(fn: () => void): void {
+  const lock = demoLockPath();
+  const deadline = Date.now() + 120_000;
+  for (;;) {
+    try {
+      const fd = fs.openSync(lock, 'wx');
+      try {
+        fs.writeSync(fd, String(process.pid));
+      } finally {
+        fs.closeSync(fd);
+      }
+      try {
+        fn();
+      } finally {
+        try {
+          fs.unlinkSync(lock);
+        } catch {
+          // another waiter already cleared a stale lock
+        }
+      }
+      return;
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code !== 'EEXIST') throw err;
+      let owner = 0;
+      try {
+        owner = Number(fs.readFileSync(lock, 'utf8'));
+      } catch {
+        owner = 0;
+      }
+      if (!processAlive(owner)) {
+        try {
+          fs.unlinkSync(lock);
+        } catch {
+          // the owner released it, or another waiter did
+        }
+        continue;
+      }
+      if (Date.now() > deadline) throw new Error('Timed out waiting to build the demo store.');
+      sleepMs(40);
+    }
+  }
+}
+
 /** Build the demo store if demo mode needs one. Cheap when it is fresh. */
 export function ensureDemoStore(): void {
-  if (demoStoreStale()) buildDemoStore();
+  // Static generation must not create or delete the database. The first
+  // request (or server boot outside the build) builds it.
+  if (process.env.NEXT_PHASE === 'phase-production-build') return;
+  if (!demoStoreStale()) return;
+  withDemoLock(() => {
+    if (demoStoreStale()) buildDemoStore();
+  });
 }

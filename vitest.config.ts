@@ -30,6 +30,10 @@ export default defineConfig({
       // A fresh clone defaults to the demo company (lib/paths.ts); tests see the
       // blank install unless they opt in.
       GLADOS_DEFAULT_MODE: 'real',
+      // Never walk a real Obsidian vault during tests. Blank is "unset".
+      OBSIDIAN_VAULT: '',
+      OBSIDIAN_INCLUDE_DOTDIRS: '',
+      OBSIDIAN_EXCLUDE: '',
       // The Creative Engine on-disk rename (lib/creative-engine/migrate.ts) must
       // never move the operator's data/ad-engine or public/content-media/ad-engine
       // during a test run: old dirs are read in place. Migration tests opt in

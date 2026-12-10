@@ -19,6 +19,11 @@ export function getAppearance(): AppliedAppearance {
   return resolveAppearance(getStoredAppearance());
 }
 
+/** Next throws this from cookies() during static generation. It must propagate. */
+export function isDynamicServerError(err: unknown): boolean {
+  return Boolean(err && typeof err === 'object' && 'digest' in err && (err as { digest?: unknown }).digest === 'DYNAMIC_SERVER_USAGE');
+}
+
 /**
  * The stored choice itself (Settings needs the stored mode, which may be
  * `system`, and the accent kept while the style is Classic).
@@ -27,8 +32,13 @@ export function getStoredAppearance(): Appearance {
   let raw: string | undefined;
   try {
     raw = cookies().get(APPEARANCE_COOKIE)?.value;
-  } catch {
-    raw = undefined; // outside a request (build-time tooling): defaults
+  } catch (err) {
+    // Swallowing this makes `next build` keep rendering the root layout, which
+    // opens SQLite while static pages are generated (disk I/O error). Rethrow
+    // so Next bails out to dynamic rendering. Any other throw is "no request"
+    // (tests, scripts) and falls back to the default appearance.
+    if (isDynamicServerError(err)) throw err;
+    raw = undefined;
   }
   return parseAppearanceCookie(raw);
 }

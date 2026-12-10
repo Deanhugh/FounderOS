@@ -16,6 +16,7 @@ afterEach(() => {
 
 describe('llmStatus — honest connector state', () => {
   test('not_configured when no gateway key is present', async () => {
+    delete process.env.LLM_PROVIDER;
     delete process.env[KEY];
     const status = await llmStatus();
     expect(status.state).toBe('not_configured');
@@ -24,6 +25,7 @@ describe('llmStatus — honest connector state', () => {
   });
 
   test('connected when the gateway key is present', async () => {
+    delete process.env.LLM_PROVIDER;
     process.env[KEY] = 'test-gateway-key';
     const status = await llmStatus();
     expect(status.state).toBe('connected');
