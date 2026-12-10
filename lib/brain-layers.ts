@@ -17,6 +17,13 @@ export function notesVaultLayer(status: { state: string; detail: string }): Stor
   return { name: 'Notes vault', sub: status.detail, val: 'Not configured', state: 'off' };
 }
 
+/** /brain row for vault write-back. On only when vaultWriteStatus says it is enabled. */
+export function vaultWriteLayer(status: { enabled: boolean; state: string; detail: string }): StorageLayer {
+  if (status.enabled) return { name: 'Vault write-back', sub: status.detail, val: 'On', state: 'connected' };
+  if (status.state === 'error') return { name: 'Vault write-back', sub: status.detail, val: 'Error', state: 'error' };
+  return { name: 'Vault write-back', sub: status.detail, val: 'Off', state: 'off' };
+}
+
 /** Dot state for a value nobody measured: grey, not green and not amber. */
 export const UNKNOWN_STATE = 'off';
 

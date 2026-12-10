@@ -20,7 +20,10 @@ import { BrainGraphView } from '@/components/BrainGraphView';
 import { CardSkeleton } from '@/components/RouteSkeleton';
 import { BrainDock } from '@/components/BrainDock';
 import { Dot, SectionHead } from '@/components/terminal';
-import { notesVaultLayer, storageLayers, supabaseState } from '@/lib/brain-layers';
+import { notesVaultLayer, storageLayers, supabaseState, vaultWriteLayer } from '@/lib/brain-layers';
+import { vaultWriteStatus } from '@/lib/connectors/obsidian-write';
+import { SecondBrainPanel } from '@/components/brain/SecondBrainPanel';
+import { HvosBrainPanel } from '@/components/brain/HvosBrainPanel';
 import { formatCompact } from '@/lib/format-number';
 import { getAppearance } from '@/lib/appearance-server';
 import { treeFor } from '@/lib/appearance';
@@ -182,7 +185,8 @@ export default async function BrainPage() {
   const fallbackActive = supabaseCheck ? supabaseCheck.status !== 'ok' : !doctor.connected;
 
   const notesVault = await obsidianStatus();
-  const layers = [...storageLayers({ overview, stats, storeShort }), notesVaultLayer(notesVault)];
+  const writeBack = vaultWriteStatus();
+  const layers = [...storageLayers({ overview, stats, storeShort }), notesVaultLayer(notesVault), vaultWriteLayer(writeBack)];
 
   // Two trees, one fetch (glados-ui SPEC X5, S05 F05.10 to F05.17).
   if (treeFor(getAppearance(), '/brain') === 'glados') {
@@ -226,6 +230,8 @@ export default async function BrainPage() {
           <StorageLayers layers={layers} />
           {store.totalFiles > 0 && <FolderBars folders={store.folders} total={store.totalFiles} />}
         </div>
+        <SecondBrainPanel />
+        <HvosBrainPanel />
       </GPage>
     );
   }
@@ -355,6 +361,9 @@ export default async function BrainPage() {
           </span>
         </div>
       </div>
+
+      <SecondBrainPanel />
+      <HvosBrainPanel />
 
       {/* The pipeline: where knowledge lives and how it becomes searchable */}
       <section className="mt-8">

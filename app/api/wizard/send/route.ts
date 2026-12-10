@@ -6,6 +6,7 @@ import { realAgents } from '@/lib/agents/real';
 import { appendMessages, applyTaskChanges, readProject, updateProject, type Receipt } from '@/lib/wizard/store';
 import { wizardExchange } from '@/lib/wizard/claude';
 import { parseWizardBlock, plainText, resolveOwner, systemAppend } from '@/lib/wizard/protocol';
+import { notifyHvosBrain } from '@/lib/connectors/hvos-brain';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs'; // shells the local claude binary
@@ -30,6 +31,11 @@ export async function POST(request: Request) {
   const roster = db.agents.all().map((a) => ({ id: a.id, name: a.name, role: a.role }));
 
   appendMessages(project.id, [{ role: 'user', text: parsed.data.text, at: new Date().toISOString() }]);
+  try {
+    notifyHvosBrain({ hook: 'UserPromptSubmit', label: parsed.data.text, agent: 'wizard' });
+  } catch {
+    // The city feed is optional. A failed post never fails the Wizard turn.
+  }
 
   const exchange = await wizardExchange(parsed.data.text, systemAppend(roster), project.sessionId);
   if (!exchange.ok) {

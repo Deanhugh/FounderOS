@@ -68,6 +68,8 @@ const ROUTES: RouteEntry[] = [
   { route: 'brand-deals', load: () => import('@/app/api/brand-deals/route'), url: 'http://localhost/api/brand-deals' },
   { route: 'brand-deals/draft', load: () => import('@/app/api/brand-deals/draft/route'), url: 'http://localhost/api/brand-deals/draft?id=r123' },
   { route: 'brain/graph', load: () => import('@/app/api/brain/graph/route'), url: 'http://localhost/api/brain/graph' },
+  { route: 'brain/hvos', load: () => import('@/app/api/brain/hvos/route'), url: 'http://localhost/api/brain/hvos' },
+  { route: 'brain/notes', load: () => import('@/app/api/brain/notes/route'), url: 'http://localhost/api/brain/notes' },
   { route: 'brain/overview', load: () => import('@/app/api/brain/overview/route'), url: 'http://localhost/api/brain/overview' },
   { route: 'comms', load: () => import('@/app/api/comms/route'), url: 'http://localhost/api/comms' },
   // FounderOS's own Agents board (founderos/)
