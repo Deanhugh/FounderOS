@@ -70,6 +70,9 @@ const ROUTES: RouteEntry[] = [
   { route: 'brain/graph', load: () => import('@/app/api/brain/graph/route'), url: 'http://localhost/api/brain/graph' },
   { route: 'brain/hvos', load: () => import('@/app/api/brain/hvos/route'), url: 'http://localhost/api/brain/hvos' },
   { route: 'brain/notes', load: () => import('@/app/api/brain/notes/route'), url: 'http://localhost/api/brain/notes' },
+  // Boards answer 200 with the reason when the vault is not configured.
+  { route: 'boards', load: () => import('@/app/api/boards/route'), url: 'http://localhost/api/boards' },
+  { route: 'boards/file', load: () => import('@/app/api/boards/file/route'), url: 'http://localhost/api/boards/file?name=Plan' },
   { route: 'brain/overview', load: () => import('@/app/api/brain/overview/route'), url: 'http://localhost/api/brain/overview' },
   { route: 'comms', load: () => import('@/app/api/comms/route'), url: 'http://localhost/api/comms' },
   // FounderOS's own Agents board (founderos/)

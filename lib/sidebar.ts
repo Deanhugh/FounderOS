@@ -28,7 +28,7 @@ export const SIDEBAR_STORAGE_KEY = 'glados-sidebar';
  * content column, `data-canvas` on <html>). Layout only: nothing reads this
  * for the sidebar width. `/workflows` also matches `/workflows/*`.
  */
-export const WORKSPACE_ROUTES = ['/workflows', '/wizard', '/blueprint', '/inbox'] as const;
+export const WORKSPACE_ROUTES = ['/workflows', '/wizard', '/blueprint', '/inbox', '/boards'] as const;
 
 /** Effective-width rules (FR-9). */
 export const SIDEBAR_RAIL_VIEWPORT = 768; // under this: always the rail

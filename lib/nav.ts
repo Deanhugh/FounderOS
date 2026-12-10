@@ -39,6 +39,7 @@ import {
   Briefcase,
   Magnet,
   Gauge,
+  PenTool,
   type LucideIcon,
 } from 'lucide-react';
 import { ENGINE_HREF, ENGINE_KEYWORDS, ENGINE_NAME, LEGACY_ENGINE_HREF } from '@/lib/creative-engine/name';
@@ -147,6 +148,7 @@ export const NAV_GROUPS: NavGroup[] = [
         icon: Brain,
         keywords: 'brain knowledge core markdown vector pgvector supabase embeddings zeroentropy graph doctor',
       },
+      { href: '/boards', label: 'Boards', icon: PenTool, keywords: 'whiteboard excalidraw canvas board plan video youtube storyboard sticky notes tldraw' },
       { href: '/database', label: 'Brain Files', icon: FolderTree, keywords: 'brain folder files disk storage treemap database' },
       { href: '/knowledge', label: 'Knowledge Visualizer', icon: Waypoints, keywords: 'graph connections load-bearing analysis' },
       { href: '/drift', label: 'Drift', icon: GitCompareArrows, keywords: 'canon contradictions conflicts resolutions' },

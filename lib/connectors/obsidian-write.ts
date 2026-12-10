@@ -60,13 +60,13 @@ function envOf(env?: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   return env ?? process.env;
 }
 
-function assertNoTricks(raw: string): void {
+export function assertNoTricks(raw: string): void {
   if (raw.includes('\0') || raw.includes('\\') || raw.includes('%') || /[\u0000-\u001f]/.test(raw)) {
     throw new VaultWriteError('That path is not allowed.', 'bad_path', 400);
   }
 }
 
-function isAbsoluteSetting(raw: string): boolean {
+export function isAbsoluteSetting(raw: string): boolean {
   if (raw.startsWith('~') || raw.startsWith('/') || raw.startsWith('\\')) return true;
   return path.posix.isAbsolute(raw) || path.win32.isAbsolute(raw) || /^[a-zA-Z]:/.test(raw);
 }
@@ -92,7 +92,7 @@ export function parseRelativeDir(raw: string): string[] {
   return parts;
 }
 
-function assertRelAllowed(rel: string, extra: string): void {
+export function assertRelAllowed(rel: string, extra: string): void {
   const parts = rel.split('/').filter(Boolean);
   if (parts.length === 0) throw new VaultWriteError('That path is not allowed.', 'bad_path', 400);
   for (let i = 0; i < parts.length; i++) {
@@ -107,7 +107,7 @@ function assertRelAllowed(rel: string, extra: string): void {
   }
 }
 
-function sanitizeStem(raw: string): string {
+export function sanitizeStem(raw: string): string {
   const stem = raw.normalize('NFKC').replace(/[^\p{L}\p{N} _()'’-]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
   if (!stem || stem.startsWith('.') || stem === '.' || stem === '..' || stem.includes('..')) {
     throw new VaultWriteError('The file name is not a safe .md name.', 'bad_path', 400);
@@ -116,7 +116,7 @@ function sanitizeStem(raw: string): string {
 }
 
 /** Refuse the name the caller sent, before sanitizing could turn `.env.md` into `env.md`. */
-function assertRawNoteName(raw: string): void {
+export function assertRawNoteName(raw: string): void {
   const normalized = raw.normalize('NFKC');
   if (normalized.startsWith('.') || normalized.split('/').some((part) => part.startsWith('.'))) {
     throw new VaultWriteError('Dot files and dot folders cannot be written.', 'denied', 400);
@@ -153,12 +153,12 @@ export function noteFilename(input: { title?: string; filename?: string }): stri
   return `${sanitizeStem(stem)}.md`;
 }
 
-function isInside(root: string, candidate: string): boolean {
+export function isInside(root: string, candidate: string): boolean {
   const rel = path.relative(root, path.resolve(candidate));
   return rel === '' || (!rel.startsWith(`..${path.sep}`) && rel !== '..' && !path.isAbsolute(rel));
 }
 
-function ensureDir(vaultReal: string, segments: string[]): string {
+export function ensureDir(vaultReal: string, segments: string[]): string {
   let dir = vaultReal;
   for (const seg of segments) {
     const next = path.resolve(dir, seg);
@@ -202,7 +202,7 @@ function ensureDir(vaultReal: string, segments: string[]): string {
 }
 
 /** Walk existing ancestors without creating them. Missing tail is fine. */
-function inspectExisting(vaultReal: string, segments: string[]): void {
+export function inspectExisting(vaultReal: string, segments: string[]): void {
   let dir = vaultReal;
   for (const seg of segments) {
     const next = path.resolve(dir, seg);
@@ -264,7 +264,8 @@ function fsyncDirectory(dir: string): void {
   }
 }
 
-function writeAtomic(dir: string, filename: string, content: string, overwrite: boolean): void {
+/** Atomic write inside `dir` (temp file, fsync, rename). Exported for the Boards store, which also writes image bytes. */
+export function writeAtomic(dir: string, filename: string, content: string | Buffer, overwrite: boolean): void {
   const dest = path.resolve(dir, filename);
   const tmp = path.resolve(dir, `${filename}.${randomBytes(9).toString('hex')}.tmp`);
   if (!isInside(dir, dest) || !isInside(dir, tmp)) {
@@ -291,7 +292,7 @@ function writeAtomic(dir: string, filename: string, content: string, overwrite: 
   let fd: number | undefined;
   try {
     fd = fs.openSync(tmp, EXCL, 0o644);
-    const buf = Buffer.from(content, 'utf8');
+    const buf = typeof content === 'string' ? Buffer.from(content, 'utf8') : content;
     let off = 0;
     while (off < buf.length) {
       const n = fs.writeSync(fd, buf, off, buf.length - off);

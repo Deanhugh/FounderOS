@@ -55,9 +55,9 @@ function runInit(pathname: string, stored: string | null | (() => never), opts: 
 }
 
 describe('S09 sidebar model: constants and pure helpers', () => {
-  test('workspace routes are the four full-height pages (layout only)', () => {
-    expect([...WORKSPACE_ROUTES]).toEqual(['/workflows', '/wizard', '/blueprint', '/inbox']);
-    for (const p of ['/wizard', '/workflows', '/workflows/abc', '/blueprint', '/inbox']) expect(isWorkspaceRoute(p), p).toBe(true);
+  test('workspace routes are the five full-height pages (layout only)', () => {
+    expect([...WORKSPACE_ROUTES]).toEqual(['/workflows', '/wizard', '/blueprint', '/inbox', '/boards']);
+    for (const p of ['/wizard', '/workflows', '/workflows/abc', '/blueprint', '/inbox', '/boards']) expect(isWorkspaceRoute(p), p).toBe(true);
     for (const p of ['/', '/workflowsx', '/brain', '/inbox/x', '/wizardry']) expect(isWorkspaceRoute(p), p).toBe(false);
   });
 
