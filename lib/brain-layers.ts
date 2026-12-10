@@ -10,6 +10,13 @@ import { formatCompact } from '@/lib/format-number';
  */
 export type StorageLayer = { name: string; sub: string; val: string; state: string };
 
+/** /brain row for the local Obsidian vault. State comes only from obsidianStatus. */
+export function notesVaultLayer(status: { state: string; detail: string }): StorageLayer {
+  if (status.state === 'connected') return { name: 'Notes vault', sub: status.detail, val: 'Live', state: 'connected' };
+  if (status.state === 'error') return { name: 'Notes vault', sub: status.detail, val: 'Error', state: 'error' };
+  return { name: 'Notes vault', sub: status.detail, val: 'Not configured', state: 'off' };
+}
+
 /** Dot state for a value nobody measured: grey, not green and not amber. */
 export const UNKNOWN_STATE = 'off';
 

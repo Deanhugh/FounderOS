@@ -20,7 +20,7 @@ server, or Docker setup to run.
 | Storage | [SQLite](https://sqlite.org) through [`better-sqlite3`](https://github.com/WiseLibs/better-sqlite3), kept in local files under `data/` (your workspace) and `demo-data/` (the demo company) |
 | Validation | [zod](https://zod.dev) |
 | Visuals | [d3-force](https://d3js.org/d3-force) for the knowledge graph |
-| AI | [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) (`AI_GATEWAY_API_KEY`) for agent chat; `LLM_PROVIDER=stub` runs offline |
+| AI | [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) (`AI_GATEWAY_API_KEY`, the default) or OpenAI directly (`LLM_PROVIDER=openai`, `OPENAI_API_KEY`); `LLM_PROVIDER=stub` runs offline |
 | Integrations | IMAP/SMTP ([imapflow](https://github.com/postalsys/imapflow), [nodemailer](https://nodemailer.com)), [Slack](https://docs.slack.dev), [Notion](https://developers.notion.com), [Stripe](https://docs.stripe.com), iCal ([node-ical](https://github.com/jens-maus/node-ical)), plus HTTP connectors for the rest |
 | Tests and tooling | [Vitest](https://vitest.dev), [`tsc --noEmit`](https://www.typescriptlang.org/docs/handbook/compiler-options.html), [tsx](https://tsx.is) for scripts, [GitHub Actions](https://docs.github.com/actions) CI (typecheck and tests on every push) |
 
@@ -31,8 +31,8 @@ it from **Integrations**, and until you do it shows as not configured.
 
 | Area | Tools |
 | --- | --- |
-| AI and agents | [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) (agent and Wizard chat, [Claude](https://claude.com) models by default), [Superset, now Paradev](https://paradev.com) (opens a coding or writing agent in its own workspace) |
-| Memory | [Optimal Engine](https://github.com/Miosa-osa/OptimalEngine) through the [G-Brain CLI](https://github.com/garrytan/gbrain) (searchable knowledge base), [Obsidian](https://obsidian.md) |
+| AI and agents | [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) (agent and Wizard chat, [Claude](https://claude.com) models by default) or [OpenAI](https://platform.openai.com) directly, [Superset, now Paradev](https://paradev.com) (opens a coding or writing agent in its own workspace) |
+| Memory | [Optimal Engine](https://github.com/Miosa-osa/OptimalEngine) through the [G-Brain CLI](https://github.com/garrytan/gbrain) (searchable knowledge base), [Obsidian](https://obsidian.md) (a local vault folder) |
 | Inbox and calendar | Any IMAP/SMTP mailbox ([Gmail app passwords](https://support.google.com/accounts/answer/185833) work), [Google Calendar over CalDAV](https://developers.google.com/workspace/calendar/caldav/v2/guide), [Slack](https://slack.com), [WhatsApp](https://www.whatsapp.com) |
 | Clients | [Notion](https://www.notion.com) |
 | Money | [Stripe](https://stripe.com), [PayPal](https://www.paypal.com), [FanBasis, now Commas](https://commas.com), [Wise](https://wise.com) |
@@ -62,7 +62,7 @@ That is all the demo needs. No API keys, accounts, or database server.
 
 **Optional**
 
-- **[Vercel AI Gateway](https://vercel.com/docs/ai-gateway) key** (`AI_GATEWAY_API_KEY`), to talk to agents.
+- **[Vercel AI Gateway](https://vercel.com/docs/ai-gateway) key** (`AI_GATEWAY_API_KEY`), to talk to agents. Or set `LLM_PROVIDER=openai` and `OPENAI_API_KEY` to call OpenAI directly (`LLM_MODEL` defaults to `gpt-4o`).
 - **Credentials for the tools you connect** (email, Slack, Notion, Stripe, and
   others). See [Connect your tools](#connect-your-tools) and
   [`.env.example`](.env.example).
@@ -159,6 +159,72 @@ gbrain import /path/to/your/notes --no-embed
 
 Set `GBRAIN_BIN` and `GBRAIN_STORE` in `.env.local`. The embedded store is
 single-writer: use the CLI or a long-running `gbrain serve`, not both at once.
+
+## Obsidian vault
+
+FounderOS reads a local [Obsidian](https://obsidian.md) vault as a folder on
+disk. It does not talk to the Obsidian app or to Obsidian Sync. Set an absolute
+path in `.env.local` (a leading `~` is expanded):
+
+```bash
+OBSIDIAN_VAULT=/path/to/your/vault
+# OBSIDIAN_INCLUDE_DOTDIRS=.agents
+# OBSIDIAN_EXCLUDE=Private,drafts/*.md
+```
+
+Leave `OBSIDIAN_VAULT` unset and the Notes connector stays **not configured**.
+A relative path, a missing folder, or a path that is not a folder is reported
+the same way, with the reason in the connector detail. `/brain` shows that
+status on the Notes vault row. There is no default vault path.
+
+Folders whose names start with a dot are skipped unless listed in
+`OBSIDIAN_INCLUDE_DOTDIRS` (comma-separated, include the dot, for example
+`.agents`). `.git`, `.obsidian`, `.trash`, `node_modules`, and similar VCS
+directories are always skipped, even if you list them.
+
+The connector never reads secret files. The built-in deny-list always applies,
+including inside an allow-listed dot-folder, and `OBSIDIAN_EXCLUDE` can only
+add paths or patterns (a path segment, a `folder/prefix`, or a glob such as
+`drafts/*.md`). It cannot turn the defaults off. Those defaults skip `.git`,
+`.obsidian`, `node_modules`, `keys`, `drive-audit`, `gmail-cleanup`, anything
+under `mcp/systeme/`, and file names matching `.env*`, `run.sh`, `token.json`,
+`secrets.*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.token`, `*credentials*.json`,
+`id_rsa*`, and `id_ed25519*`. Symbolic links and files over 1 MB are skipped.
+
+## Direct OpenAI
+
+`LLM_PROVIDER=gateway` (the default) sends agent and Wizard chat through the
+Vercel AI Gateway and needs `AI_GATEWAY_API_KEY`. Set `LLM_PROVIDER=openai` and
+`OPENAI_API_KEY` to call OpenAI with `@ai-sdk/openai` instead. `LLM_MODEL` is
+the gateway id (`anthropic/claude-sonnet-5` when unset) or, for OpenAI, a model
+id (`gpt-4o` when unset). `LLM_PROVIDER=stub` stays offline for tests and never
+calls the network. The status card follows the provider you chose: no key for
+that provider means **not configured**. A key for the other provider does not
+count.
+
+## Production build and SQLite
+
+`npm run build` can fail with SQLite `disk I/O error` while generating pages.
+That was a code bug, with an environmental twin.
+
+`/lab-frames/[state]` is statically generated, so `next build` renders the root
+layout on parallel workers. The layout reads the appearance cookie inside a
+`try/catch`. Next signals "this route is dynamic" by throwing from `cookies()`,
+and the catch was swallowing that signal, so rendering continued into `getDb()`.
+On a fresh tree, `getDb()` builds the demo company by deleting `demo-data/` and
+recreating `glados.db` in WAL mode. Two workers doing that at once delete the
+database file out from under each other. SQLite then reports `disk I/O error`,
+often from `PRAGMA journal_mode = WAL`.
+
+The same error, without a race, means the database directory is not a normal
+local disk: it is read-only, or it is a network filesystem that cannot create
+WAL's shared-memory files. Keep `data/` and `demo-data/` on a writable local
+disk. If WAL still cannot be enabled, FounderOS opens the file with the DELETE
+journal instead of failing. `GLADOS_DB` can point that file at another local
+path.
+
+During `next build` the app no longer opens or rebuilds the on-disk database.
+The demo store is built on the first real server start, one process at a time.
 
 ## Development
 

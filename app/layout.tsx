@@ -52,6 +52,11 @@ export const metadata: Metadata = {
 };
 
 function buildCommands(off: string[]): Command[] {
+  const views = [...viewCommands().filter((c) => !c.href || !off.includes(c.href)), ...ACTION_COMMANDS, ...EXTERNAL_COMMANDS];
+  // Static page generation (the /lab-frames routes) renders this layout.
+  // Opening SQLite here races across build workers. Commands that come from
+  // the database are filled in on the dynamic request, not baked at build.
+  if (process.env.NEXT_PHASE === 'phase-production-build') return views;
   const db = getDb();
   const tools: Command[] = db.tools.all().map((t) => ({
     id: `tool-${t.id}`,
@@ -68,7 +73,7 @@ function buildCommands(off: string[]): Command[] {
     hint: 'agent',
   }));
   // Views come from the nav (lib/nav.ts, SPEC S12 FR-3) so ⌘K cannot drift from the sidebar.
-  return [...viewCommands().filter((c) => !c.href || !off.includes(c.href)), ...ACTION_COMMANDS, ...EXTERNAL_COMMANDS, ...agents, ...tools];
+  return [...views, ...agents, ...tools];
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

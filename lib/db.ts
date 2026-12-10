@@ -1444,9 +1444,43 @@ function rowToAgent(row: AgentRow): Agent {
   });
 }
 
-export function openDb(path: string) {
-  const db = new Database(path);
-  db.pragma('journal_mode = WAL');
+/** better-sqlite3 sets `code` to SQLITE_IOERR when a journal file cannot be created. */
+export function isSqliteDiskIoError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  if ((err as { code?: unknown }).code === 'SQLITE_IOERR') return true;
+  const message = err instanceof Error ? err.message : '';
+  return /disk I\/O error/i.test(message);
+}
+
+/**
+ * WAL is the normal journal. On a filesystem that cannot create the `-wal` /
+ * `-shm` files (read-only directory, some network mounts) the pragma throws
+ * SQLITE_IOERR ("disk I/O error"). Fall back to DELETE so the file still opens.
+ * `:memory:` never takes that path. busy_timeout lets a second process wait
+ * instead of failing the moment the first still holds a lock.
+ */
+function openSqlite(file: string): Database.Database {
+  const db = new Database(file);
+  db.pragma('busy_timeout = 5000');
+  try {
+    db.pragma('journal_mode = WAL');
+    return db;
+  } catch (err) {
+    if (file === ':memory:' || !isSqliteDiskIoError(err)) throw err;
+    try {
+      db.close();
+    } catch {
+      // the failed pragma can leave the handle unusable
+    }
+    const retry = new Database(file);
+    retry.pragma('busy_timeout = 5000');
+    retry.pragma('journal_mode = DELETE');
+    return retry;
+  }
+}
+
+export function openDb(file: string) {
+  const db = openSqlite(file);
   db.exec(DDL);
   db.exec(LAB_DDL); // Content Lab (additive)
   migrateLabV2(db); // Content Lab v2 columns (idempotent, 08.11.2)
@@ -1456,7 +1490,7 @@ export function openDb(path: string) {
   migrateAgentTasksTable(db);
   migrateWorkflowsTable(db);
   migrateFounderOs(db); // FounderOS UI merge tables (additive)
-  retireTables(db, path);
+  retireTables(db, file);
 
   const departments = {
     all(): Department[] {

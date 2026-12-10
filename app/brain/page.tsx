@@ -2,7 +2,7 @@ import { Suspense, type ComponentProps } from 'react';
 import { createGBrainProvider, readStoreNotes } from '@/lib/connectors/gbrain';
 import { BRAND } from '@/lib/brand';
 import { attioClients } from '@/lib/connectors/attio';
-import { readVaultNotes } from '@/lib/connectors/obsidian';
+import { obsidianStatus, readVaultNotes } from '@/lib/connectors/obsidian';
 import type { RosterClient } from '@/lib/schemas';
 import { buildBrainGraph } from '@/lib/brain-graph';
 import { buildKnowledgeGraph } from '@/lib/knowledge-graph';
@@ -20,7 +20,7 @@ import { BrainGraphView } from '@/components/BrainGraphView';
 import { CardSkeleton } from '@/components/RouteSkeleton';
 import { BrainDock } from '@/components/BrainDock';
 import { Dot, SectionHead } from '@/components/terminal';
-import { storageLayers, supabaseState } from '@/lib/brain-layers';
+import { notesVaultLayer, storageLayers, supabaseState } from '@/lib/brain-layers';
 import { formatCompact } from '@/lib/format-number';
 import { getAppearance } from '@/lib/appearance-server';
 import { treeFor } from '@/lib/appearance';
@@ -181,7 +181,8 @@ export default async function BrainPage() {
   const supabaseCheck = doctor.checks.find((c) => /supabase|database/i.test(c.name));
   const fallbackActive = supabaseCheck ? supabaseCheck.status !== 'ok' : !doctor.connected;
 
-  const layers = storageLayers({ overview, stats, storeShort });
+  const notesVault = await obsidianStatus();
+  const layers = [...storageLayers({ overview, stats, storeShort }), notesVaultLayer(notesVault)];
 
   // Two trees, one fetch (glados-ui SPEC X5, S05 F05.10 to F05.17).
   if (treeFor(getAppearance(), '/brain') === 'glados') {
