@@ -16765,6 +16765,96 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
 }
 /* ════ end LO ════ */
 
+/* Roast Room. Seat colours are the upstream roster, kept as tokens.
+   The room itself uses the active theme's text and surface tokens.
+   Class names stay off the glass face list (no -card, -panel, -table). */
+:root {
+  --rr-bezos: #e8a33d;
+  --rr-graham: #f06b3f;
+  --rr-hormozi: #d94a6a;
+  --rr-garyvee: #9b5de5;
+  --rr-martell: #3d8bfd;
+  --rr-wickman: #1fa67a;
+  --rr-buffett: #4c6a92;
+  --rr-naval: #22b8a0;
+  --rr-sanchez: #e05d9b;
+  --rr-blakely: #c9a227;
+  --rr-leila: #8fbf3a;
+  --rr-musk: #c0392b;
+}
+
+.rr {
+  --rr-text: var(--text);
+  --rr-muted: var(--text-2);
+  --rr-line: var(--border);
+  --rr-surface: var(--surface);
+  --rr-surface-2: var(--surface-2);
+  --rr-bg: var(--bg);
+  color: var(--rr-text);
+}
+:root[data-ui='glados'] .rr {
+  --rr-text: var(--g-ink);
+  --rr-muted: var(--g-muted);
+  --rr-line: var(--g-line);
+  --rr-surface: var(--g-card);
+  --rr-surface-2: var(--g-card-2);
+  --rr-bg: var(--g-bg);
+}
+
+.rr-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; align-items: start; }
+.rr-room { position: relative; height: 560px; border: 1px solid var(--rr-line); border-radius: 24px; background: var(--rr-surface); overflow: hidden; }
+.rr-felt { position: absolute; left: 18%; right: 18%; top: 22%; bottom: 22%; border-radius: 50%; border: 1px solid var(--rr-line); background: var(--rr-bg); }
+.rr-seat { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; width: 84px; background: transparent; border: 0; color: var(--rr-text); cursor: pointer; padding: 0; }
+.rr-seat img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--rr-accent, var(--rr-line)); background: var(--rr-surface-2); }
+.rr-seat span { font-size: 11px; letter-spacing: 0.02em; }
+.rr-seat[data-dim='yes'] { opacity: 0.38; }
+.rr-seat[data-seat='bezos'] { --rr-accent: var(--rr-bezos); }
+.rr-seat[data-seat='graham'] { --rr-accent: var(--rr-graham); }
+.rr-seat[data-seat='hormozi'] { --rr-accent: var(--rr-hormozi); }
+.rr-seat[data-seat='garyvee'] { --rr-accent: var(--rr-garyvee); }
+.rr-seat[data-seat='martell'] { --rr-accent: var(--rr-martell); }
+.rr-seat[data-seat='wickman'] { --rr-accent: var(--rr-wickman); }
+.rr-seat[data-seat='buffett'] { --rr-accent: var(--rr-buffett); }
+.rr-seat[data-seat='naval'] { --rr-accent: var(--rr-naval); }
+.rr-seat[data-seat='sanchez'] { --rr-accent: var(--rr-sanchez); }
+.rr-seat[data-seat='blakely'] { --rr-accent: var(--rr-blakely); }
+.rr-seat[data-seat='leila'] { --rr-accent: var(--rr-leila); }
+.rr-seat[data-seat='musk'] { --rr-accent: var(--rr-musk); }
+.rr-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(340px, 46%); text-align: left; }
+.rr-kicker { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rr-muted); margin: 0 0 8px; }
+.rr-call { margin: 0 0 8px; font-size: 15px; line-height: 1.4; }
+.rr-verdict-label { margin: 0 0 6px; font-size: 22px; font-weight: 560; }
+.rr-meta, .rr-muted, .rr-foot { color: var(--rr-muted); font-size: 13px; line-height: 1.45; }
+.rr-center textarea, .rr-side input { width: 100%; box-sizing: border-box; border: 1px solid var(--rr-line); background: var(--rr-bg); color: var(--rr-text); border-radius: 10px; padding: 8px 10px; font: inherit; }
+.rr-center button, .rr-side button, .rr-modes button { margin-top: 8px; border: 1px solid var(--rr-line); background: var(--rr-surface-2); color: var(--rr-text); border-radius: 999px; padding: 6px 12px; font: inherit; cursor: pointer; }
+.rr-center button:disabled, .rr-side button:disabled, .rr-modes button:disabled { opacity: 0.45; cursor: not-allowed; }
+.rr-badge { display: inline-flex; align-items: center; border: 1px solid var(--rr-line); border-radius: 999px; padding: 2px 8px; letter-spacing: 0; text-transform: none; font-size: 11px; color: var(--rr-text); }
+.rr-error { color: var(--rr-text); border: 1px solid var(--rr-line); border-radius: 10px; padding: 8px 12px; margin-top: 12px; }
+.rr-detail, .rr-report, .rr-side section { border: 1px solid var(--rr-line); border-radius: 16px; background: var(--rr-surface); padding: 16px; margin-top: 16px; }
+.rr-side section:first-child { margin-top: 0; }
+.rr-detail h2, .rr-report h2, .rr-side h2 { margin: 0 0 8px; font-size: 15px; font-weight: 560; }
+.rr-report h3 { margin: 14px 0 6px; font-size: 13px; }
+.rr-detail pre { white-space: pre-wrap; font: inherit; font-size: 13px; margin: 8px 0 0; }
+.rr-scores { list-style: none; padding: 0; margin: 8px 0; }
+.rr-scores li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--rr-line); }
+.rr-actions { display: flex; gap: 16px; }
+.rr-actions a, .rr-past a, .rr-foot a { color: var(--rr-text); }
+.rr-modes { display: flex; gap: 8px; }
+.rr-modes button[data-on='yes'] { border-color: var(--rr-text); }
+.rr-calls { font-size: 18px; margin: 12px 0 4px; }
+.rr-side label { display: block; font-size: 12px; color: var(--rr-muted); margin-top: 8px; }
+.rr-past { list-style: none; padding: 0; margin: 0; }
+.rr-past li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--rr-line); font-size: 13px; }
+.rr-foot { margin-top: 28px; }
+
+@media (max-width: 900px) {
+  .rr-layout { grid-template-columns: 1fr; }
+  .rr-room { height: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px; overflow: visible; }
+  .rr-felt { display: none; }
+  .rr-seat { position: static; transform: none; width: auto; }
+  .rr-center { position: static; transform: none; width: auto; grid-column: 1 / -1; }
+}
+
 /* ── fo/chats: /chats (founderos-ui pages/chats.md) ─────────────────────────────────────────────
    One shell, a conversation rail and the open thread. The shell is the container: at 900px and
    under the rail is 260; at 620px and under rail and thread are two views (data-view) with a back
@@ -19157,3 +19247,4 @@ textarea.lab2c-input { height: auto; min-height: 96px; padding: 10px 12px; line-
   }
 }
 /* ── end glass phase 5 ── */
+
