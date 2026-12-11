@@ -151,6 +151,7 @@ const SURFACE_ICON: Record<string, string> = {
   '/boards': 'pen-tool',
   '/knowledge': 'waypoints',
   '/drift': 'git-compare-arrows',
+  '/research': 'notebook-pen',
   '/setup': 'wrench',
   '/integrations': 'plug',
   '/roadmap': 'map',

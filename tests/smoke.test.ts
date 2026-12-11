@@ -69,6 +69,7 @@ const PAGES: PageEntry[] = [
   { file: 'boards/page.tsx', load: () => import('@/app/boards/page') },
   { file: 'knowledge/page.tsx', load: () => import('@/app/knowledge/page') },
   { file: 'drift/page.tsx', load: () => import('@/app/drift/page') },
+  { file: 'research/page.tsx', load: () => import('@/app/research/page') },
   { file: 'finances/page.tsx', load: () => import('@/app/finances/page') },
   { file: 'trading/page.tsx', load: () => import('@/app/trading/page'), props: { searchParams: {} } },
   { file: 'funnel/page.tsx', load: () => import('@/app/funnel/page'), props: { searchParams: {} } },

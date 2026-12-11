@@ -1,0 +1,40 @@
+# Open Notebook (github.com/lfnovo/open-notebook, MIT) for the FounderOS Research section.
+# Local only: every port is bound to 127.0.0.1. Models come from the host's
+# Ollama (host.docker.internal:11434). No paid API keys.
+# Start:  docker compose up -d     (run from this folder)
+# Secrets: .env next to this file (gitignored) — see .env.example.
+name: open-notebook
+services:
+  surrealdb:
+    image: surrealdb/surrealdb:v2
+    command: ["start", "--log", "info", "--user", "${SURREAL_USER:-root}", "--pass", "${SURREAL_PASSWORD:-root}", "rocksdb:/mydata/mydatabase.db"]
+    user: root
+    # No host port: open_notebook reaches it over the compose network.
+    volumes:
+      - ${ON_DATA_DIR:-./data}/surreal_data:/mydata
+    environment:
+      - SURREAL_EXPERIMENTAL_GRAPHQL=true
+    restart: unless-stopped
+
+  open_notebook:
+    image: lfnovo/open_notebook:v1-latest
+    ports:
+      - "127.0.0.1:8502:8502"  # Web UI
+      - "127.0.0.1:5055:5055"  # REST API
+    environment:
+      - OPEN_NOTEBOOK_ENCRYPTION_KEY=${OPEN_NOTEBOOK_ENCRYPTION_KEY:?set OPEN_NOTEBOOK_ENCRYPTION_KEY in .env}
+      - OPEN_NOTEBOOK_PASSWORD=${OPEN_NOTEBOOK_PASSWORD:-}
+      - SURREAL_URL=ws://surrealdb:8000/rpc
+      - SURREAL_USER=${SURREAL_USER:-root}
+      - SURREAL_PASSWORD=${SURREAL_PASSWORD:-root}
+      - SURREAL_NAMESPACE=open_notebook
+      - SURREAL_DATABASE=open_notebook
+      - OLLAMA_API_BASE=http://host.docker.internal:11434
+      - OPEN_NOTEBOOK_WORKER_MAX_TASKS=1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ${ON_DATA_DIR:-./data}/notebook_data:/app/data
+    depends_on:
+      - surrealdb
+    restart: unless-stopped
