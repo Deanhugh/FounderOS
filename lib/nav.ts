@@ -40,6 +40,7 @@ import {
   Magnet,
   Gauge,
   PenTool,
+  NotebookPen,
   Scale,
   type LucideIcon,
 } from 'lucide-react';
@@ -153,6 +154,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/database', label: 'Brain Files', icon: FolderTree, keywords: 'brain folder files disk storage treemap database' },
       { href: '/knowledge', label: 'Knowledge Visualizer', icon: Waypoints, keywords: 'graph connections load-bearing analysis' },
       { href: '/drift', label: 'Drift', icon: GitCompareArrows, keywords: 'canon contradictions conflicts resolutions' },
+      { href: '/research', label: 'Research', icon: NotebookPen, keywords: 'open notebook research notes sources chat ollama local notebooklm' },
       { href: '/roast-room', label: 'RoastRoom', icon: Scale, keywords: 'roast room council advisors verdict decision chair openai' },
     ],
   },

@@ -22,14 +22,14 @@ describe('nav model (SPEC S12 tree A)', () => {
     expect(NAV_GROUPS[0].label).toBe('Command');
   });
 
-  test('exact items per group (31 in all)', () => {
+  test('exact items per group (32 in all)', () => {
     expect(hrefsOf('command')).toEqual(['/', '/wizard', '/inbox']);
     expect(hrefsOf('revenue')).toEqual(['/funnel', '/brand-deals', '/clients', '/finances', '/trading']);
     expect(hrefsOf('growth')).toEqual(['/social', '/adpilot', '/creative-engine', '/analytics', '/lab', '/lead-magnets']);
     expect(hrefsOf('workforce')).toEqual(['/agents', '/chats', '/tasks', '/workflows', '/skills', '/compute']);
-    expect(hrefsOf('knowledge')).toEqual(['/brain', '/boards', '/database', '/knowledge', '/drift', '/roast-room']);
+    expect(hrefsOf('knowledge')).toEqual(['/brain', '/boards', '/database', '/knowledge', '/drift', '/research', '/roast-room']);
     expect(hrefsOf('system')).toEqual(['/setup', '/integrations', '/usage', '/blueprint', '/roadmap']);
-    expect(NAV_ITEMS).toHaveLength(31);
+    expect(NAV_ITEMS).toHaveLength(32);
   });
 
   test('labels: Brain Files on /database, Creative Engine, Workforce not "Agents > Agents"', () => {
@@ -174,6 +174,7 @@ describe('command palette mirrors the nav (S12 FR-3, C34)', () => {
     const top = (q: string) => filterCommands(cmds, q)[0]?.href;
     expect(top('funnel')).toBe('/funnel');
     expect(top('drift')).toBe('/drift');
+    expect(top('research')).toBe('/research');
     expect(top('roastroom')).toBe('/roast-room');
     expect(top('compute')).toBe('/compute');
     expect(top('brain files')).toBe('/database');
