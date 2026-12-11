@@ -41,6 +41,7 @@ export const KEY_SLOTS: KeySlot[] = [
   { envVar: 'FOREPLAY_API_KEY', label: 'Foreplay API key', group: 'Ads', hint: 'app.foreplay.co → settings → API; the ad library behind AdPilot and the Creative Engine' },
   { envVar: 'MIOSA_API_KEY', label: 'MIOSA API key', group: 'Compute', hint: 'miosa auth token create --name glados; the cloud computers on the Compute page' },
   { envVar: 'ARCADS_BASIC_AUTH', label: 'Arcads Basic auth', group: 'Ads', hint: 'app.arcads.ai → settings → API; paste the base64 or the full "Basic …" header value' },
+  { envVar: 'OPENAI_API_KEY', label: 'OpenAI API key', group: 'OpenAI', hint: 'platform.openai.com → API keys. Roast Room, and the same key for LLM_PROVIDER=openai and Content Lab Whisper.' },
 ];
 
 export function maskSecret(value: string): string {
