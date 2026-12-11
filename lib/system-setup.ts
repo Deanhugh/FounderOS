@@ -154,6 +154,15 @@ export async function buildSystemSetup(db: GladosDb): Promise<SystemSetup> {
         connector('slack', 'Slack', 'Slack Worker reads joined channels.', 'SLACK_BOT_TOKEN'),
         connector('notion', 'Notion', 'Notion Sync mirrors shared pages.', 'NOTION_API_KEY'),
         connector('manychat', 'ManyChat (IG DMs)', 'DM threads and replies on /social.', 'MANYCHAT_API_KEY'),
+        {
+          id: 'openai-roast',
+          title: 'OpenAI (Roast Room)',
+          detail: 'The council runs on the ChatGPT API. The same key also covers LLM_PROVIDER=openai and Content Lab Whisper.',
+          href: '/roast-room',
+          envVar: 'OPENAI_API_KEY',
+          auto: true,
+          status: keys.get('OPENAI_API_KEY') ? 'verified' : 'open',
+        },
       ],
     },
     {
