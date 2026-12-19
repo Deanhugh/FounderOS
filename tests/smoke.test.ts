@@ -47,6 +47,9 @@ const PAGES: PageEntry[] = [
   // fo/clients (founderos-ui pages/clients.md, lead-magnets.md)
   { file: 'clients/page.tsx', load: () => import('@/app/clients/page'), props: { searchParams: {} } },
   { file: 'lead-magnets/page.tsx', load: () => import('@/app/lead-magnets/page'), props: { searchParams: {} } },
+  { file: 'buyer-signal/page.tsx', load: () => import('@/app/buyer-signal/page'), props: { searchParams: {} } },
+  { file: 'viral-monitor/page.tsx', load: () => import('@/app/viral-monitor/page'), props: { searchParams: {} } },
+  { file: 'icp-gate/page.tsx', load: () => import('@/app/icp-gate/page'), props: { searchParams: {} } },
   { file: 'agents/setup/[id]/page.tsx', load: () => import('@/app/agents/setup/[id]/page'), props: { params: { id: 'crm-pulse' } } },
   { file: 'setup/page.tsx', load: () => import('@/app/setup/page') },
   { file: 'database/page.tsx', load: () => import('@/app/database/page') },

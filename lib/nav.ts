@@ -42,6 +42,9 @@ import {
   PenTool,
   NotebookPen,
   Scale,
+  Radar,
+  Activity,
+  ShieldCheck,
   type LucideIcon,
 } from 'lucide-react';
 import { ENGINE_HREF, ENGINE_KEYWORDS, ENGINE_NAME, LEGACY_ENGINE_HREF } from '@/lib/creative-engine/name';
@@ -124,6 +127,9 @@ export const NAV_GROUPS: NavGroup[] = [
         keywords: 'viral breakouts creators apify scrape trends ideas scripts hooks formats specimens',
       },
       { href: '/lead-magnets', label: 'Lead Magnets', icon: Magnet, keywords: 'landing pages opt-in freebie captures leads email booking campaign' },
+      { href: '/buyer-signal', label: 'Buyer Signal', icon: Radar, keywords: 'gtm linkedin commenters jev treg enrich qualify score decision maker icp' },
+      { href: '/viral-monitor', label: 'Viral Monitor', icon: Activity, keywords: 'gtm viral x twitter posts comments jev classify organic paid launch' },
+      { href: '/icp-gate', label: 'ICP Gate', icon: ShieldCheck, keywords: 'gtm icp gate enrichment maps company score jev threshold casl' },
     ],
   },
   {
