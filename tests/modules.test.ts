@@ -53,7 +53,7 @@ describe('modules', () => {
     expect(digitViewsFor([])).toEqual(DIGIT_VIEWS);
     expect(digitViewsFor(off)).toEqual(['/', '/wizard', '/inbox', '/funnel', '/brand-deals', '/finances', '/social', '/creative-engine', '/analytics']);
     expect(navTooltip('/finances', 'full', off)?.digit).toBe(6);
-    const growth = ['/social', '/adpilot', '/creative-engine', '/analytics', '/lab', '/lead-magnets'];
+    const growth = ['/social', '/adpilot', '/creative-engine', '/analytics', '/lab', '/lead-magnets', '/buyer-signal', '/viral-monitor', '/icp-gate'];
     expect(visibleGroups(growth).some((g) => g.id === 'growth')).toBe(false);
   });
 

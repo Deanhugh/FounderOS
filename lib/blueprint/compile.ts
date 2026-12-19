@@ -160,6 +160,9 @@ const SURFACE_ICON: Record<string, string> = {
   '/lab': 'flask-conical',
   '/clients': 'briefcase',
   '/lead-magnets': 'magnet',
+  '/buyer-signal': 'radar',
+  '/viral-monitor': 'activity',
+  '/icp-gate': 'shield-check',
 };
 
 /** Obvious surface→store reads the operator named explicitly. Every other surface

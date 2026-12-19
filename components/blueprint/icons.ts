@@ -2,6 +2,8 @@ import {
   Briefcase,
   PenTool,
   Magnet,
+  Activity,
+  ShieldCheck,
   Box,
   UserRound,
   Wand2,
@@ -120,6 +122,8 @@ const ICON_MAP: Record<string, LucideIcon> = {
   'candlestick-chart': CandlestickChart,
   briefcase: Briefcase,
   magnet: Magnet,
+  activity: Activity,
+  'shield-check': ShieldCheck,
 };
 
 export function iconFor(name: string): LucideIcon {

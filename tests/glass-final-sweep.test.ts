@@ -337,6 +337,15 @@ const TSX_NOT_FACES: [string, string, number, Why, string][] = [
   ['founderos/components/PostComposer.tsx', 'flex flex-1 items-center gap-2 rounded-sm-t', 1, 'input', 'a field (a label around its input)'],
   ['founderos/components/PostComposer.tsx', 'flex items-center gap-2 rounded-sm-t', 1, 'input', 'a field (a label around its input)'],
   ['founderos/components/terminal.tsx', 'border-b-2 bg-os-surface', 1, 'text', 'a keyboard hint (<kbd>)'],
+  ['components/gtm/bits.tsx', 'role="status"', 1, 'bar', 'the sample-data banner on the GTM boards'],
+  ['components/gtm/bits.tsx', 'mt-2 h-1.5 overflow-hidden rounded-full bg-os-surface3', 1, 'progress track', 'a GTM tier or category bar'],
+  ['components/gtm/bits.tsx', 'className="h-1.5 overflow-hidden rounded-full bg-os-surface3"', 1, 'progress track', 'a GTM probability track'],
+  ['components/gtm/bits.tsx', 'rounded-full border px-2 py-0.5 text-[11px]', 1, 'button', 'a GTM filter pill'],
+  ['components/gtm/BuyerSignalBoard.tsx', 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-os-surface3', 1, 'avatar', 'a LinkedIn post author mark'],
+  ['components/gtm/BuyerSignalBoard.tsx', 'flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-os-surface3', 1, 'avatar', 'a ranked commenter mark'],
+  ['components/gtm/ViralMonitorBoard.tsx', 'role="status"', 1, 'bar', 'the paused-spend notice after Analyse post'],
+  ['components/gtm/ViralMonitorBoard.tsx', 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-os-surface3', 1, 'avatar', 'an X post author mark'],
+  ['components/gtm/IcpGateBoard.tsx', 'onClick={() => void copyQuote()}', 1, 'button', 'Copy Quote Summary'],
 ];
 
 const CSS_FOUND = cssFindings(ROOT, CARRIES);
