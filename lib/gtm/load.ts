@@ -1,4 +1,5 @@
-import { SAMPLE_BANNER, type BuyerSignalRun, type GtmBoardPayload, type GtmKind, type IcpGateRun, type ViralMonitorRun } from '@/lib/gtm/schema';
+import { SAMPLE_BANNER, type BuyerSignalRun, type GtmBoardPayload, type GtmKind, type IcpGateRun, type LocalBusinessRun, type ViralMonitorRun } from '@/lib/gtm/schema';
+import { SAMPLE_LOCAL_BUSINESS } from '@/lib/gtm/local-business-sample';
 import { SAMPLE_BUYER_SIGNAL, SAMPLE_ICP_GATE, SAMPLE_VIRAL_MONITOR } from '@/lib/gtm/sample';
 import { gtmVaultStatus, listGtmRuns, readGtmRun } from '@/lib/gtm/vault';
 
@@ -6,9 +7,10 @@ const SAMPLES = {
   'buyer-signal': SAMPLE_BUYER_SIGNAL,
   'viral-monitor': SAMPLE_VIRAL_MONITOR,
   'icp-gate': SAMPLE_ICP_GATE,
+  'local-business': SAMPLE_LOCAL_BUSINESS,
 } as const;
 
-function samplePayload<T extends BuyerSignalRun | ViralMonitorRun | IcpGateRun>(kind: T['kind'], run: T): GtmBoardPayload<T> {
+function samplePayload<T extends BuyerSignalRun | ViralMonitorRun | IcpGateRun | LocalBusinessRun>(kind: T['kind'], run: T): GtmBoardPayload<T> {
   const vault = gtmVaultStatus();
   return {
     ok: true,
@@ -70,10 +72,27 @@ export function loadIcpGateBoard(runId?: string | null): GtmBoardPayload<IcpGate
   };
 }
 
+export function loadLocalBusinessBoard(runId?: string | null): GtmBoardPayload<LocalBusinessRun> {
+  const listed = listGtmRuns('local-business');
+  const run = readGtmRun('local-business', runId) as LocalBusinessRun | null;
+  if (!run) return samplePayload('local-business', SAMPLE_LOCAL_BUSINESS);
+  return {
+    ok: true,
+    kind: 'local-business',
+    source: 'vault',
+    banner: null,
+    spendHold: true,
+    vault: gtmVaultStatus(),
+    runs: listed.items,
+    run,
+  };
+}
+
 export function loadGtmBoard(kind: GtmKind, runId?: string | null) {
   if (kind === 'buyer-signal') return loadBuyerSignalBoard(runId);
   if (kind === 'viral-monitor') return loadViralMonitorBoard(runId);
-  return loadIcpGateBoard(runId);
+  if (kind === 'icp-gate') return loadIcpGateBoard(runId);
+  return loadLocalBusinessBoard(runId);
 }
 
 export { SAMPLES };

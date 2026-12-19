@@ -4,6 +4,7 @@ import {
   Magnet,
   Activity,
   ShieldCheck,
+  Store,
   Box,
   UserRound,
   Wand2,
@@ -124,6 +125,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   magnet: Magnet,
   activity: Activity,
   'shield-check': ShieldCheck,
+  store: Store,
 };
 
 export function iconFor(name: string): LucideIcon {

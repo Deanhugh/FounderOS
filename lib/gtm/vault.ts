@@ -1,7 +1,7 @@
 /**
  * Read-only GTM run files from the Obsidian vault.
  *
- * Paths: gtm-runs/{buyer-signal,viral-monitor,icp-gate}/*.json
+ * Paths: gtm-runs/{buyer-signal,viral-monitor,icp-gate,local-business}/*.json
  * Same vault resolution and deny-list as lib/connectors/obsidian.ts.
  * Private folders such as keys/ are never entered. Symbolic links, files
  * over VAULT_MAX_BYTES, and names that are not a single safe .json stem
