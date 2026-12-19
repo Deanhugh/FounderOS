@@ -33,6 +33,7 @@ const ROUTES: RouteEntry[] = [
   { route: 'gtm/buyer-signal', load: () => import('@/app/api/gtm/buyer-signal/route'), url: 'http://localhost/api/gtm/buyer-signal' },
   { route: 'gtm/viral-monitor', load: () => import('@/app/api/gtm/viral-monitor/route'), url: 'http://localhost/api/gtm/viral-monitor' },
   { route: 'gtm/icp-gate', load: () => import('@/app/api/gtm/icp-gate/route'), url: 'http://localhost/api/gtm/icp-gate' },
+  { route: 'gtm/local-business', load: () => import('@/app/api/gtm/local-business/route'), url: 'http://localhost/api/gtm/local-business' },
   { route: 'chats', load: () => import('@/app/api/chats/route'), url: 'http://localhost/api/chats' },
   { route: 'chats/[agentId]', load: () => import('@/app/api/chats/[agentId]/route'), url: 'http://localhost/api/chats/conductor', params: { agentId: 'conductor' } },
   { route: 'comms/digest', load: () => import('@/app/api/comms/digest/route'), url: 'http://localhost/api/comms/digest' },

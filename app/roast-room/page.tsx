@@ -12,8 +12,8 @@ export const dynamic = 'force-dynamic';
  * Roast Room, ported in. Twelve advisors, a debate, a scored verdict.
  * The brains and the council shape come from the MIT Roast Room project.
  */
-export default function RoastRoomPage(props?: { searchParams?: { session?: string } }) {
-  const data = loadRoastPage(props?.searchParams?.session?.trim() || null);
+export default function RoastRoomPage({ searchParams }: { searchParams?: { session?: string } }) {
+  const data = loadRoastPage(searchParams?.session?.trim() || null);
   const room = <RoastRoom initial={data} />;
   if (treeFor(getAppearance(), '/roast-room') === 'glados') {
     return (

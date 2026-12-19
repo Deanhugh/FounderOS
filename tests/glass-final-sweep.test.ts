@@ -346,6 +346,11 @@ const TSX_NOT_FACES: [string, string, number, Why, string][] = [
   ['components/gtm/ViralMonitorBoard.tsx', 'role="status"', 1, 'bar', 'the paused-spend notice after Analyse post'],
   ['components/gtm/ViralMonitorBoard.tsx', 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-os-surface3', 1, 'avatar', 'an X post author mark'],
   ['components/gtm/IcpGateBoard.tsx', 'onClick={() => void copyQuote()}', 1, 'button', 'Copy Quote Summary'],
+  ['components/gtm/LocalBusinessBoard.tsx', 'rounded-full border border-os-border bg-os-surface px-3 py-1 text-[12.5px]', 1, 'bar', 'the active local-business query pill'],
+  ['components/gtm/LocalBusinessBoard.tsx', 'onClick={() => setCostOpen((o) => !o)}', 1, 'button', 'the cost and live-run drawer toggle'],
+  ['components/gtm/LocalBusinessBoard.tsx', 'onClick={exportCsv}', 1, 'button', 'Export CSV of the filtered local-business leads'],
+  ['components/gtm/LocalBusinessReport.tsx', 'rounded-full border px-2 py-0.5 text-[11px]', 1, 'button', 'a local-business report tab'],
+  ['components/gtm/LocalBusinessReport.tsx', 'w-full rounded-sm-t ${m.active', 1, 'chart mark', 'a monthly advertising streak bar'],
 ];
 
 const CSS_FOUND = cssFindings(ROOT, CARRIES);
