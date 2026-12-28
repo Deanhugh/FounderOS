@@ -1,0 +1,13 @@
+{
+  "extends": "next/core-web-vitals",
+  "plugins": ["@typescript-eslint"],
+  "ignorePatterns": [
+    "archive/",
+    "demo-data/",
+    "data/",
+    ".next/",
+    ".next-*/",
+    "node_modules/",
+    "services/"
+  ]
+}
