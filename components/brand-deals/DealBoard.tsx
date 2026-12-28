@@ -512,7 +512,7 @@ export function DealBoard({ initial, botUrl = null }: { initial: BrandDealsSnaps
         {/* Title row */}
         <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
           <div>
-            <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.32em] text-os-dim">// verified sender@ · autopilot</div>
+            <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.32em] text-os-dim">{'// verified sender@ · autopilot'}</div>
             <h1 className="text-[46px] font-semibold leading-none tracking-[-0.035em] max-sm:text-[34px]">Deal Journeys</h1>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">

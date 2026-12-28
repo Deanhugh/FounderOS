@@ -123,7 +123,7 @@ export function NewSkillIntake() {
             <Check className="h-4 w-4 shrink-0 text-os-accent" strokeWidth={1.7} />
             Draft created at <span className="font-mono text-[12px] text-os-accent">{created.path}</span>
           </div>
-          <p className="text-[12px] text-os-dim">It's a stub — flesh it out before first use. It's already in the hierarchy below.</p>
+          <p className="text-[12px] text-os-dim">It&apos;s a stub — flesh it out before first use. It&apos;s already in the hierarchy below.</p>
           <button
             onClick={close}
             className="w-fit rounded-[9px] border px-3 py-2 text-[12px] font-medium text-os-accent transition-colors hover:bg-[var(--accent-soft)]"
