@@ -43,8 +43,8 @@ export const INTEGRATIONS: Integration[] = [
   { slug: 'gohighlevel', name: 'GoHighLevel', tagline: 'LC pipeline & contacts', category: 'CRM & Sales', connectorId: 'ghl', envKeys: ['GHL_API_KEY', 'GHL_LOCATION_ID'] },
 
   // Developer
-  { slug: 'github', name: 'GitHub', tagline: 'Repos, issues & PRs', category: 'Developer', popular: true },
-  { slug: 'linear', name: 'Linear', tagline: 'Issues & projects', category: 'Developer' },
+  { slug: 'github', name: 'GitHub', tagline: 'Repos, issues & PRs', category: 'Developer', connectorId: 'github', popular: true, envKeys: ['GITHUB_TOKEN'] },
+  { slug: 'linear', name: 'Linear', tagline: 'Issues & projects', category: 'Developer', connectorId: 'linear', envKeys: ['LINEAR_API_KEY'] },
   { slug: 'jira', name: 'Jira', tagline: 'Boards & tickets', category: 'Developer' },
   { slug: 'vercel', name: 'Vercel', tagline: 'Deploys & logs', category: 'Developer' },
   { slug: 'sentry', name: 'Sentry', tagline: 'Errors & traces', category: 'Developer' },

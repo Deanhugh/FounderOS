@@ -128,6 +128,36 @@ Open **Integrations** to configure the services you want to use, such as email,
 your local `.env.local` file; see [`.env.example`](.env.example) for supported
 environment variables. Never commit credentials.
 
+## Software Factory
+
+`/software-factory` is a read-only lane board of software work. `/software-factory/map`
+is the process map. Linear is the system of record. GitHub supplies open pull
+requests and check-run status on the PR head commit. This release never merges,
+deploys, or comments.
+
+When `LINEAR_API_KEY` and `GITHUB_TOKEN` are both missing, the board shows
+labelled example data. Add keys on **Settings** or **Integrations**:
+
+```bash
+LINEAR_API_KEY=                 # Linear personal API key, read is enough
+GITHUB_TOKEN=                   # fine-grained token: pull requests and checks read
+SOFTWARE_FACTORY_GITHUB_OWNER=  # GitHub user or org that owns the mapped repos
+```
+
+Projects, repo mapping, and Linear state mapping live in
+`lib/software-factory/config.ts`. Defaults:
+
+- Linear Backlog / Triage to Intake, Todo to Ticketing, In Progress to Build,
+  In Review to Review, Done to Launch, Canceled hidden
+- Labels `discovery`, `spec`, `qa`, `blocked`, `budget`, and `retro` override the state
+- A draft PR, or an open PR whose checks are running or failing, moves to Verification / QA
+- Passing checks on a ready PR move the card to Review
+- Optional per-repo auto-merge with a 60-minute auto-revert is off
+
+Default projects: Orbit Prism, FounderOS, Command Center, Contouron,
+Inherent Light, Orbit Prism OS. Edit the typed config to add a repo or remap a
+Linear project name.
+
 ## Use your own business
 
 In **Settings**, turn **Filming mode** off to leave the fictional demo company

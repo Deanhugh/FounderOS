@@ -44,6 +44,10 @@ export default defineConfig({
       // during a test run: old dirs are read in place. Migration tests opt in
       // with their own temp dirs.
       CREATIVE_ENGINE_MIGRATE: '0',
+      // Software Factory must not call Linear or GitHub during the suite.
+      LINEAR_API_KEY: '',
+      GITHUB_TOKEN: '',
+      SOFTWARE_FACTORY_GITHUB_OWNER: '',
     },
   },
 });

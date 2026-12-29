@@ -9,12 +9,13 @@ const hrefsOf = (id: string) => NAV_GROUPS.find((g) => g.id === id)!.items.map((
 const pageFor = (href: string) => (href === '/' ? 'app/page.tsx' : `app/${href.replace(/^\//, '')}/page.tsx`);
 
 describe('nav model (SPEC S12 tree A)', () => {
-  test('six groups in order; the command group at the top is untitled', () => {
+  test('seven groups in order; the command group at the top is untitled', () => {
     expect(NAV_GROUPS.map((g) => [g.id, g.title])).toEqual([
       ['command', null],
       ['revenue', 'Revenue'],
       ['growth', 'Growth'],
       ['workforce', 'Workforce'],
+      ['factories', 'Factories'],
       ['knowledge', 'Knowledge'],
       ['system', 'System'],
     ]);
@@ -22,14 +23,15 @@ describe('nav model (SPEC S12 tree A)', () => {
     expect(NAV_GROUPS[0].label).toBe('Command');
   });
 
-  test('exact items per group (36 in all)', () => {
+  test('exact items per group (37 in all)', () => {
     expect(hrefsOf('command')).toEqual(['/', '/wizard', '/inbox']);
     expect(hrefsOf('revenue')).toEqual(['/funnel', '/brand-deals', '/clients', '/finances', '/trading']);
     expect(hrefsOf('growth')).toEqual(['/social', '/adpilot', '/creative-engine', '/analytics', '/lab', '/lead-magnets', '/buyer-signal', '/viral-monitor', '/icp-gate', '/local-business']);
     expect(hrefsOf('workforce')).toEqual(['/agents', '/chats', '/tasks', '/workflows', '/skills', '/compute']);
+    expect(hrefsOf('factories')).toEqual(['/software-factory']);
     expect(hrefsOf('knowledge')).toEqual(['/brain', '/boards', '/database', '/knowledge', '/drift', '/research', '/roast-room']);
     expect(hrefsOf('system')).toEqual(['/setup', '/integrations', '/usage', '/blueprint', '/roadmap']);
-    expect(NAV_ITEMS).toHaveLength(36);
+    expect(NAV_ITEMS).toHaveLength(37);
   });
 
   test('labels: Brain Files on /database, Creative Engine, Workforce not "Agents > Agents"', () => {
@@ -79,6 +81,7 @@ describe('nav model (SPEC S12 tree A)', () => {
     expect(groupOf('/viral-monitor')?.id).toBe('growth');
     expect(groupOf('/icp-gate')?.id).toBe('growth');
     expect(groupOf('/local-business')?.id).toBe('growth');
+    expect(groupOf('/software-factory')?.id).toBe('factories');
   });
 
   test('placement: Creative Engine directly after AdPilot (S02); Brand Deals directly after Funnel', () => {
@@ -146,6 +149,8 @@ describe('activeHref: one highlight, longest prefix', () => {
     ['/ad-engine', '/creative-engine'],
     ['/org', '/agents'],
     ['/database', '/database'],
+    ['/software-factory', '/software-factory'],
+    ['/software-factory/map', '/software-factory'],
     ['/login', null],
     ['/personas', null],
     ['/reference', null],
