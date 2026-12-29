@@ -164,6 +164,7 @@ const SURFACE_ICON: Record<string, string> = {
   '/viral-monitor': 'activity',
   '/icp-gate': 'shield-check',
   '/local-business': 'store',
+  '/software-factory': 'factory',
 };
 
 /** Obvious surface→store reads the operator named explicitly. Every other surface
