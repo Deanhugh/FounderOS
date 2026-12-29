@@ -10,7 +10,7 @@ function nodeCenter(node: MapNode): { x: number; y: number } {
 }
 
 export function SoftwareFactoryMap() {
-  const [scale, setScale] = useState(0.72);
+  const [scale, setScale] = useState(0.48);
   const [tx, setTx] = useState(24);
   const [ty, setTy] = useState(24);
   const [selected, setSelected] = useState<MapNode | null>(PROCESS_MAP.nodes[0] ?? null);
@@ -40,7 +40,7 @@ export function SoftwareFactoryMap() {
             type="button"
             className="text-[12px] text-os-muted hover:text-os-text"
             onClick={() => {
-              setScale(0.72);
+              setScale(0.48);
               setTx(24);
               setTy(24);
             }}
@@ -50,7 +50,7 @@ export function SoftwareFactoryMap() {
           <span className="text-[12px] text-os-dim">Scroll to zoom, drag to move, click a node</span>
         </div>
         <div
-          className="relative h-[640px] overflow-hidden rounded-lg-t border border-os-border bg-os-surface"
+          className="relative h-[640px] overflow-clip rounded-lg-t border border-os-border bg-os-surface"
           onWheel={onWheel}
           onPointerDown={(e) => {
             if ((e.target as HTMLElement).closest('[data-map-node]')) return;

@@ -55,7 +55,9 @@ function LaneColumn({ lane, cards }: { lane: LaneDef; cards: FactoryCard[] }) {
         </div>
         <p className="mt-1 text-[11px] text-os-dim">
           {lane.ownerRole}
-          {lane.ownerBots.length ? ` · ${lane.ownerBots.join(', ')}` : ''}
+          {lane.ownerBots.filter((b) => b !== lane.ownerRole).length
+            ? ` · ${lane.ownerBots.filter((b) => b !== lane.ownerRole).join(', ')}`
+            : ''}
         </p>
         {lane.howardGate && <p className="mt-1 text-[11px] font-medium text-os-accent">Howard gate</p>}
       </header>
@@ -148,7 +150,7 @@ export function SoftwareFactoryBoard({ initial }: { initial: FactoryBoardPayload
         ))}
       </div>
 
-      <div className="flex gap-3 overflow-x-auto pb-4">
+      <div className="flex items-start gap-3 overflow-x-auto pb-4">
         {initial.lanes.map((lane) => (
           <LaneColumn key={lane.id} lane={lane} cards={byLane.get(lane.id) ?? []} />
         ))}
