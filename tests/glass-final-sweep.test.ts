@@ -351,6 +351,11 @@ const TSX_NOT_FACES: [string, string, number, Why, string][] = [
   ['components/gtm/LocalBusinessBoard.tsx', 'onClick={exportCsv}', 1, 'button', 'Export CSV of the filtered local-business leads'],
   ['components/gtm/LocalBusinessReport.tsx', 'rounded-full border px-2 py-0.5 text-[11px]', 1, 'button', 'a local-business report tab'],
   ['components/gtm/LocalBusinessReport.tsx', 'w-full rounded-sm-t ${m.active', 1, 'chart mark', 'a monthly advertising streak bar'],
+  ['components/content-factory/Board.tsx', 'role="status"', 1, 'bar', 'the Content Factory sample-data banner'],
+  ['components/content-factory/Board.tsx', 'rounded-full border border-os-border bg-os-surface px-3 py-1 text-[12.5px]', 1, 'bar', 'the Content Factory source pill'],
+  ['components/content-factory/Board.tsx', 'role="tab"', 1, 'button', 'Content Factory project filter tabs'],
+  ['components/content-factory/ReviewDesk.tsx', 'role="status"', 1, 'bar', 'the Content Factory review sample-data banner'],
+  ['components/content-factory/Subnav.tsx', 'rounded-full border px-3 py-1 text-[12.5px]', 1, 'button', 'Content Factory section links drawn as pills'],
 ];
 
 const CSS_FOUND = cssFindings(ROOT, CARRIES);

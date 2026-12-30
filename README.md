@@ -158,6 +158,25 @@ Default projects: Orbit Prism, FounderOS, Command Center, Contouron,
 Inherent Light, Orbit Prism OS. Edit the typed config to add a repo or remap a
 Linear project name.
 
+## Content Factory calendar
+
+The Content Factory board at `/content-factory` reads Howard's Notion **Content Database**. Share that database with the Notion integration, then set `NOTION_API_KEY` on Connections. The database ID defaults to `2e8c46a6-fe57-831e-918b-015078e765e1` and can be overridden with `CONTENT_FACTORY_DATABASE_ID`.
+
+Property names default to the live calendar and can be overridden:
+
+| Role | Default property | Env override |
+| --- | --- | --- |
+| Lane | `Stage` | `CONTENT_FACTORY_PROP_STAGE` |
+| Fallback lane | `Status` | `CONTENT_FACTORY_PROP_STATUS` |
+| Project (UI label) | `Brand` | `CONTENT_FACTORY_PROP_PROJECT` |
+| Who is working | `Assignee`, then `Writer`, then `Design` | `CONTENT_FACTORY_PROP_ASSIGNEE`, `CONTENT_FACTORY_PROP_WRITER`, `CONTENT_FACTORY_PROP_DESIGN` |
+| Channel | `Platform` (relation) | `CONTENT_FACTORY_PROP_PLATFORM` |
+| Dates | `Post Date`, `Due Date` | `CONTENT_FACTORY_PROP_PUBLISH_DATE`, `CONTENT_FACTORY_PROP_DUE_DATE` |
+| Links and notes | `Asset Link`, `Post Link`, `Notes` | matching `CONTENT_FACTORY_PROP_*` keys |
+| Approval | `Howard Approved` | `CONTENT_FACTORY_PROP_HOWARD_APPROVED` |
+
+Brand `Howard Vernon` is labelled **Howard Vernon Personal Brand** in the UI. If `Stage` is empty, Status maps as Idea/New to Ideas, Next to Strategy, Working/In progress to Writing, Filming to Howard records, Editing to Video edit, Scheduled to Howard approval, Published/Done to Published. `Won't do` is hidden. With no Notion key the board shows labelled example data and review writes stay off.
+
 ## Use your own business
 
 In **Settings**, turn **Filming mode** off to leave the fictional demo company

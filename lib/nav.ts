@@ -7,7 +7,7 @@
  * screen title can never drift apart.
  *
  * Grouped by what the operator is doing, not by how it is built:
- * command (untitled), Revenue, Growth, Workforce, Factories, Knowledge, System.
+ * command (untitled), Revenue, Growth, Content, Workforce, Factories, Knowledge, System.
  */
 import {
   Home,
@@ -47,6 +47,8 @@ import {
   ShieldCheck,
   Store,
   Factory,
+  ClipboardCheck,
+  GitBranch,
   type LucideIcon,
 } from 'lucide-react';
 import { ENGINE_HREF, ENGINE_KEYWORDS, ENGINE_NAME, LEGACY_ENGINE_HREF } from '@/lib/creative-engine/name';
@@ -67,7 +69,7 @@ export type NavItem = {
   accent?: 'adpilot';
 };
 
-export type NavGroupId = 'command' | 'revenue' | 'growth' | 'workforce' | 'factories' | 'knowledge' | 'system';
+export type NavGroupId = 'command' | 'revenue' | 'growth' | 'content' | 'workforce' | 'factories' | 'knowledge' | 'system';
 
 export type NavGroup = {
   id: NavGroupId;
@@ -133,6 +135,16 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/viral-monitor', label: 'Viral Monitor', icon: Activity, keywords: 'gtm viral x twitter posts comments jev classify organic paid launch' },
       { href: '/icp-gate', label: 'ICP Gate', icon: ShieldCheck, keywords: 'gtm icp gate enrichment maps company score jev threshold casl' },
       { href: '/local-business', label: 'Local Business', icon: Store, keywords: 'gtm local business maps plumbers hvac dental leads reviews ads treg toronto' },
+    ],
+  },
+  {
+    id: 'content',
+    title: 'Content',
+    label: 'Content',
+    items: [
+      { href: '/content-factory', label: 'Content Factory', icon: Factory, keywords: 'content factory board calendar notion stage lane cards pipeline' },
+      { href: '/content-factory/review', label: 'Review desk', icon: ClipboardCheck, keywords: 'howard approval review approve send back notes' },
+      { href: '/content-factory/map', label: 'Process map', icon: GitBranch, keywords: 'skill map process stages bots marcia iris humphrey' },
     ],
   },
   {

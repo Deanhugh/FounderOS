@@ -29,6 +29,7 @@ export const KEY_SLOTS: KeySlot[] = [
   { envVar: 'SQUARE_ACCESS_TOKEN', label: 'Square access token', group: 'Payments' },
   { envVar: 'WHOP_API_KEY', label: 'Whop API key', group: 'Payments' },
   { envVar: 'NOTION_API_KEY', label: 'Notion integration secret', group: 'Notion' },
+  { envVar: 'CONTENT_FACTORY_DATABASE_ID', label: 'Content Factory database ID', group: 'Notion', hint: 'Content Database ID; default is already set in code' },
   { envVar: 'MANYCHAT_API_KEY', label: 'ManyChat API key', group: 'Social', hint: 'ManyChat → Settings → API (Instagram DM automation)' },
   { envVar: 'GBRAIN_STORE', label: 'Brain-store path override', group: 'Optimal Engine' },
   { envVar: 'ATTIO_API_KEY', label: 'Attio API key', group: 'CRM', hint: 'read-scoped — Attio writes stay manual by standing rule' },

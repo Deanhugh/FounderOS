@@ -6,6 +6,8 @@ import {
   ShieldCheck,
   Store,
   Factory,
+  ClipboardCheck,
+  GitBranch,
   Box,
   UserRound,
   Wand2,
@@ -128,6 +130,8 @@ const ICON_MAP: Record<string, LucideIcon> = {
   'shield-check': ShieldCheck,
   store: Store,
   factory: Factory,
+  'clipboard-check': ClipboardCheck,
+  'git-branch': GitBranch,
 };
 
 export function iconFor(name: string): LucideIcon {

@@ -164,6 +164,9 @@ const SURFACE_ICON: Record<string, string> = {
   '/viral-monitor': 'activity',
   '/icp-gate': 'shield-check',
   '/local-business': 'store',
+  '/content-factory': 'factory',
+  '/content-factory/review': 'clipboard-check',
+  '/content-factory/map': 'git-branch',
   '/software-factory': 'factory',
 };
 
