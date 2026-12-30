@@ -107,6 +107,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/finances', label: 'Finances', icon: Wallet, keywords: 'money revenue processors books stripe payments cash' },
       { href: '/trading', label: 'Trading', icon: CandlestickChart, keywords: 'markets robinhood phantom wallet stocks positions trades agent sleeve limits autopilot' },
       { href: '/dealflow', label: 'DealFlow', icon: Handshake, keywords: 'dealflow acquisitions buying businesses deals pipeline brokers capital' },
+      { href: '/sales-crm', label: 'Sales CRM', icon: Users, keywords: 'sales crm leads prospects pipeline dream 100 proposals outreach notion' },
     ],
   },
   {
@@ -215,13 +216,13 @@ export const NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((g) => g.items);
 export const NAV_ORDER: string[] = NAV_ITEMS.map((i) => i.href);
 
 /** Digit keys 1–9: the first nine views in visible order, minus AdPilot
- *  and DealFlow (reachable through the sidebar and ⌘K). 1 Home … 5 Brand Deals, 6 Clients, 7 Finances, 8 Trading, 9 Social. */
+ *  DealFlow and Sales CRM (reachable through the sidebar and ⌘K). 1 Home … 5 Brand Deals, 6 Clients, 7 Finances, 8 Trading, 9 Social. */
 export const DIGIT_VIEWS: string[] = digitViewsFor([]);
 
 /** The digit views with some modules switched off in Settings (lib/modules.ts):
  *  the keys close up over what is left, in the same visible order. */
 export function digitViewsFor(off: readonly string[]): string[] {
-  return NAV_ORDER.filter((href) => href !== '/adpilot' && href !== '/dealflow' && !off.includes(href)).slice(0, 9);
+  return NAV_ORDER.filter((href) => href !== '/adpilot' && href !== '/dealflow' && href !== '/sales-crm' && !off.includes(href)).slice(0, 9);
 }
 
 /** Palette-only views: real pages that are deliberately not in the sidebar. */
