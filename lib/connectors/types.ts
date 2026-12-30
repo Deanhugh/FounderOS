@@ -13,7 +13,8 @@ export type ConnectorKind =
   | 'creative'
   | 'knowledge'
   | 'local'
-  | 'orchestration';
+  | 'orchestration'
+  | 'developer';
 
 /**
  * One thing a connector can actually DO, with its own state. A connector is

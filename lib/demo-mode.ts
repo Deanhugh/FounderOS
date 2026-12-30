@@ -190,6 +190,8 @@ export function demoConnectors(): ConnectorStatus[] {
     c('ghl', 'GoHighLevel', 'crm', 'Location synced · 41 contacts in pipeline', { contacts: 41 }),
     c('meta-ads', 'Meta Ads', 'ads', 'Ad account linked · 3 campaigns active', { campaigns: 3 }),
     c('apify', 'Apify', 'social', 'Filming · fixtures, no charges · 3 accounts, 27 creators tracked', { owned: 3, tracked: 27 }),
+    c('linear', 'Linear', 'developer', 'Filming · sample factory board, no live issues'),
+    c('github', 'GitHub', 'developer', 'Filming · sample factory board, no live pull requests'),
   ];
 }
 

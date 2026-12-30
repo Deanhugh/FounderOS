@@ -167,6 +167,7 @@ const SURFACE_ICON: Record<string, string> = {
   '/content-factory': 'factory',
   '/content-factory/review': 'clipboard-check',
   '/content-factory/map': 'git-branch',
+  '/software-factory': 'factory',
 };
 
 /** Obvious surface→store reads the operator named explicitly. Every other surface

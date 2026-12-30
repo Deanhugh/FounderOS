@@ -43,6 +43,9 @@ export const KEY_SLOTS: KeySlot[] = [
   { envVar: 'MIOSA_API_KEY', label: 'MIOSA API key', group: 'Compute', hint: 'miosa auth token create --name glados; the cloud computers on the Compute page' },
   { envVar: 'ARCADS_BASIC_AUTH', label: 'Arcads Basic auth', group: 'Ads', hint: 'app.arcads.ai → settings → API; paste the base64 or the full "Basic …" header value' },
   { envVar: 'OPENAI_API_KEY', label: 'OpenAI API key', group: 'OpenAI', hint: 'platform.openai.com → API keys. Roast Room, and the same key for LLM_PROVIDER=openai and Content Lab Whisper.' },
+  { envVar: 'LINEAR_API_KEY', label: 'Linear API key', group: 'Software Factory', hint: 'linear.app → Settings → Account → Security & access. Read-only is enough.' },
+  { envVar: 'GITHUB_TOKEN', label: 'GitHub token', group: 'Software Factory', hint: 'Fine-grained token with pull request and checks read. Also used by Content Lab Radar.' },
+  { envVar: 'SOFTWARE_FACTORY_GITHUB_OWNER', label: 'GitHub owner for Software Factory', group: 'Software Factory', hint: 'GitHub user or org that owns the mapped repos, e.g. Deanhugh' },
 ];
 
 export function maskSecret(value: string): string {

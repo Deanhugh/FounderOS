@@ -7,7 +7,7 @@
  * screen title can never drift apart.
  *
  * Grouped by what the operator is doing, not by how it is built:
- * command (untitled), Revenue, Growth, Content, Workforce, Knowledge, System.
+ * command (untitled), Revenue, Growth, Content, Workforce, Factories, Knowledge, System.
  */
 import {
   Home,
@@ -69,7 +69,7 @@ export type NavItem = {
   accent?: 'adpilot';
 };
 
-export type NavGroupId = 'command' | 'revenue' | 'growth' | 'content' | 'workforce' | 'knowledge' | 'system';
+export type NavGroupId = 'command' | 'revenue' | 'growth' | 'content' | 'workforce' | 'factories' | 'knowledge' | 'system';
 
 export type NavGroup = {
   id: NavGroupId;
@@ -158,6 +158,20 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/workflows', label: 'Workflows', icon: Workflow, keywords: 'automations canvas steps flows' },
       { href: '/skills', label: 'Skills', icon: Sparkles, keywords: 'capabilities skill library abilities' },
       { href: '/compute', label: 'Compute', icon: MonitorSmartphone, keywords: 'cloud computers machines desktops miosa' },
+    ],
+  },
+  {
+    id: 'factories',
+    title: 'Factories',
+    label: 'Factories',
+    items: [
+      {
+        href: '/software-factory',
+        label: 'Software Factory',
+        icon: Factory,
+        keywords: 'software factory board lanes linear github tickets pull requests ci qa review launch',
+        match: ['/software-factory'],
+      },
     ],
   },
   {
