@@ -72,6 +72,12 @@
   --warn-text: var(--warn); /* Badge warn tone text */
   --venture-a: #89cff0; /* venture accent A (baby blue) */
   --venture-b: #00ffaa;
+  /* Content Factory brand chips. Distinct per project; never mixed on a card. */
+  --cf-orbit: var(--ramp-1);
+  --cf-personal: var(--accent);
+  --cf-sports: var(--ramp-4);
+  --cf-vba: var(--warn);
+  --cf-unassigned: var(--text-3);
   /* Glass chrome (.glass-panel / -violet / -chip / -label) */
   --glass-line-rgb: 210 230 225;
   --glass-a: rgba(30, 52, 48, 0.4);

@@ -9,6 +9,7 @@ Live board. Absolute dates. `!` means waiting on the operator.
 | Roast Room | Draft PR, 2026-12-11. Native /roast-room page: 12 advisors, OpenAI council, sessions in the database. | ! Operator review of the draft pull request. Do not merge until that review. |
 | GTM dashboards | Merged in #6, 2026-12-19. Buyer Signal, Viral Post Monitor, and ICP Gate read vault JSON under gtm-runs/. Live Treg spend stays paused. | Shipped. |
 | Local Business dashboard | Merged in #7, 2026-12-19. /local-business reads gtm-runs/local-business/*.json or labelled GTA sample data. Live Treg spend stays paused. | Shipped. |
+| Content Factory | Release 1 in progress, 2026-12-29. /content-factory board, review desk, and process map. Reads the Notion Content Database when a key is set; otherwise labelled example data. | ! Operator review of the pull request. Do not merge until that review. Share the Content Database with the Notion integration. |
 
 ## Checklist
 
@@ -18,3 +19,6 @@ Live board. Absolute dates. `!` means waiting on the operator.
 - [x] GTM dashboards merged in #6 (2026-12-19)
 - [x] Local Business dashboard at /local-business with vault JSON and labelled sample data (2026-12-19)
 - [x] Local Business dashboard merged in #7 (2026-12-19)
+- [x] Content Factory Release 1: board, review desk, process map, Notion mapping (2026-12-29)
+- [ ] ! Review the Content Factory pull request
+- [ ] ! Share the Notion Content Database with the integration and confirm NOTION_API_KEY
