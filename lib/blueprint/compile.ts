@@ -152,6 +152,7 @@ const SURFACE_ICON: Record<string, string> = {
   '/knowledge': 'waypoints',
   '/drift': 'git-compare-arrows',
   '/research': 'notebook-pen',
+  '/dealflow': 'handshake',
   '/roast-room': 'scale',
   '/setup': 'wrench',
   '/integrations': 'plug',
