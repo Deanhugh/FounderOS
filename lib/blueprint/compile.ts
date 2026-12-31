@@ -154,6 +154,7 @@ const SURFACE_ICON: Record<string, string> = {
   '/research': 'notebook-pen',
   '/dealflow': 'handshake',
   '/sales-crm': 'users',
+  '/hq': 'building-2',
   '/roast-room': 'scale',
   '/setup': 'wrench',
   '/integrations': 'plug',

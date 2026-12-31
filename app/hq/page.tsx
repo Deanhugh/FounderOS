@@ -1,0 +1,57 @@
+import { PageHeader } from '@/components/PageHeader';
+
+export const dynamic = 'force-dynamic';
+
+/**
+ * HQ — the separate local walkable 3D office, embedded like Research.
+ * Only the URL is stored here; the HQ (3D office) source lives in its own private repo.
+ */
+const UI_URL = 'http://localhost:4670';
+
+async function isUp(): Promise<boolean> {
+  try {
+    await fetch(UI_URL, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(1500) });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export default async function HqPage() {
+  const up = await isUp();
+  const open = (
+    <a
+      href={UI_URL}
+      target="_blank"
+      rel="noreferrer"
+      className="text-[13px] text-os-muted transition-colors hover:text-os-text"
+    >
+      Open in a new tab ↗
+    </a>
+  );
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <PageHeader
+        eyebrow="HQ on this Mac. Walk through the Orbit Prism 3D office."
+        title="HQ (3D office)"
+        right={open}
+      />
+      {up ? (
+        <iframe
+          src={UI_URL}
+          title="HQ (3D office)"
+          data-g-exempt="separate local 3D office"
+          className="w-full flex-1 rounded-md border-0"
+          style={{ minHeight: 'calc(100vh - 180px)' }}
+        />
+      ) : (
+        <div data-hq-down="" className="rounded-md border border-os-border p-6 text-[13px] text-os-muted">
+          <p className="text-os-text">HQ (3D office) is not running.</p>
+          <p className="mt-2">
+            Start it in the orbit-prism-hq folder with <code>npm start</code> (port 4670). Then reload this page.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -24,8 +24,8 @@ describe('nav model (SPEC S12 tree A)', () => {
     expect(NAV_GROUPS[0].label).toBe('Command');
   });
 
-  test('exact items per group (42 in all)', () => {
-    expect(hrefsOf('command')).toEqual(['/', '/wizard', '/inbox']);
+  test('exact items per group (43 in all)', () => {
+    expect(hrefsOf('command')).toEqual(['/', '/wizard', '/inbox', '/hq']);
     expect(hrefsOf('revenue')).toEqual(['/funnel', '/brand-deals', '/clients', '/finances', '/trading', '/dealflow', '/sales-crm']);
     expect(hrefsOf('growth')).toEqual(['/social', '/adpilot', '/creative-engine', '/analytics', '/lab', '/lead-magnets', '/buyer-signal', '/viral-monitor', '/icp-gate', '/local-business']);
     expect(hrefsOf('content')).toEqual(['/content-factory', '/content-factory/review', '/content-factory/map']);
@@ -33,7 +33,7 @@ describe('nav model (SPEC S12 tree A)', () => {
     expect(hrefsOf('factories')).toEqual(['/software-factory']);
     expect(hrefsOf('knowledge')).toEqual(['/brain', '/boards', '/database', '/knowledge', '/drift', '/research', '/roast-room']);
     expect(hrefsOf('system')).toEqual(['/setup', '/integrations', '/usage', '/blueprint', '/roadmap']);
-    expect(NAV_ITEMS).toHaveLength(42);
+    expect(NAV_ITEMS).toHaveLength(43);
   });
 
   test('labels: Brain Files on /database, Creative Engine, Workforce not "Agents > Agents"', () => {
@@ -129,6 +129,7 @@ describe('digit shortcuts', () => {
     expect(DIGIT_VIEWS).not.toContain('/creative-engine');
     expect(DIGIT_VIEWS).not.toContain('/dealflow');
     expect(DIGIT_VIEWS).not.toContain('/sales-crm');
+    expect(DIGIT_VIEWS).not.toContain('/hq');
   });
 
   test('regression: Social and Finances stay digit-reachable (Content retired 2026-09-17, archive/content-page)', () => {
