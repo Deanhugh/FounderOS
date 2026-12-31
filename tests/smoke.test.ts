@@ -81,6 +81,7 @@ const PAGES: PageEntry[] = [
   { file: 'research/page.tsx', load: () => import('@/app/research/page') },
   { file: 'dealflow/page.tsx', load: () => import('@/app/dealflow/page') },
   { file: 'sales-crm/page.tsx', load: () => import('@/app/sales-crm/page') },
+  { file: 'hq/page.tsx', load: () => import('@/app/hq/page') },
   { file: 'roast-room/page.tsx', load: () => import('@/app/roast-room/page'), props: { searchParams: {} } },
   { file: 'finances/page.tsx', load: () => import('@/app/finances/page') },
   { file: 'trading/page.tsx', load: () => import('@/app/trading/page'), props: { searchParams: {} } },

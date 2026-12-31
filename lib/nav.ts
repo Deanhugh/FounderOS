@@ -15,6 +15,7 @@ import {
   MessagesSquare,
   Share2,
   Users,
+  Building2,
   ListChecks,
   Sparkles,
   Network,
@@ -89,6 +90,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/', label: 'Home', icon: Home, keywords: 'dashboard today overview start operator console' },
       { href: '/wizard', label: 'Wizard', icon: WizardIcon, keywords: 'chat agent conductor ask projects conversations' },
       { href: '/inbox', label: 'Comms', icon: MessageSquare, keywords: 'messages email whatsapp slack inbox unified feed' },
+      { href: '/hq', label: 'HQ (3D office)', icon: Building2, keywords: 'hq orbit prism office 3d bots walk' },
     ],
   },
   {
@@ -222,7 +224,7 @@ export const DIGIT_VIEWS: string[] = digitViewsFor([]);
 /** The digit views with some modules switched off in Settings (lib/modules.ts):
  *  the keys close up over what is left, in the same visible order. */
 export function digitViewsFor(off: readonly string[]): string[] {
-  return NAV_ORDER.filter((href) => href !== '/adpilot' && href !== '/dealflow' && href !== '/sales-crm' && !off.includes(href)).slice(0, 9);
+  return NAV_ORDER.filter((href) => href !== '/adpilot' && href !== '/dealflow' && href !== '/sales-crm' && href !== '/hq' && !off.includes(href)).slice(0, 9);
 }
 
 /** Palette-only views: real pages that are deliberately not in the sidebar. */
